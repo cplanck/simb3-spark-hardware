@@ -1,11 +1,11 @@
 # SIMB3 Spark hardware
 
-KiCad projects for the SIMB3 Spark boards. Firmware lives in the `simb3-spark` repository.
+KiCad projects for the SIMB3 Spark boards. Firmware lives in [cryosphere-innovation/simb3-spark-firmware](https://github.com/cryosphere-innovation/simb3-spark-firmware); the bench app in [cryosphere-innovation/cryosphere-connect](https://github.com/cryosphere-innovation/cryosphere-connect).
 
 | Folder | Board | Released as | Firmware builds |
 |---|---|---|---|
-| `main-board/` | SIMB3 main board **V6.0** (ESP32-S3-WROOM-1-N8, buoy head) | tag `main-v6.0` | `mainboard-v6-0*` in simb3-spark |
-| `controller-board/` | SIMB3 Spark aux ("controller") board **V0** (ESP32-C3-MINI-1-N4, hull) | tag `controller-v0` | `controller-v0*` in simb3-spark |
+| `main-board/` | SIMB3 main board **V6.0** (ESP32-S3-WROOM-1-N8, buoy head) | tag `main-v6.0` | `mainboard-v6-0*` in simb3-spark-firmware |
+| `controller-board/` | SIMB3 Spark aux ("controller") board **V0** (ESP32-C3-MINI-1-N4, hull) | tag `controller-v0` | `controller-v0*` in simb3-spark-firmware |
 
 ## Versioning: one name, no ambiguity
 
@@ -15,7 +15,7 @@ KiCad projects for the SIMB3 Spark boards. Firmware lives in the `simb3-spark` r
   (`main-board/Fabrication/`, `controller-board/fab/`) are the files that were uploaded.
 - A new revision is a new tag, never a moved one. Changes after an order (notes, bench results) are
   ordinary commits after the tag.
-- The firmware names the hardware tag it targets (simb3-spark `README.md`, and the `V60_HW_REV` /
+- The firmware names the hardware tag it targets (simb3-spark-firmware `README.md`, and the `V60_HW_REV` /
   build names in the firmware), so a firmware release always says which board it is for.
 
 Large binaries (STEP, 3D models, PDFs, images, fab zips) are stored with Git LFS: install it
