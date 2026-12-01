@@ -1,0 +1,5 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "buoy_node")(type "KiCad")(uri "${KIPRJMOD}/lib/buoy_node.pretty")(options "")(descr "Parts shared with the controller board"))
+  (lib (name "easyeda")(type "KiCad")(uri "${KIPRJMOD}/lib/easyeda/easyeda.pretty")(options "")(descr "Downloaded from EasyEDA/LCSC with easyeda2kicad, fixed up by tools/fix_easyeda.py"))
+)

@@ -1,0 +1,141 @@
+{
+  "_comment": "SIMB3 main board V6.0, four-layer routing. Router settings from the 2026-11-17 routing work (0.1 mm lattice, history-based rip-up); clearance rule 0.125 mm matches the 0.05 mm raster the router measures on.",
+  "planes": [
+    {
+      "net": "GND",
+      "layer": "In1.Cu"
+    },
+    {
+      "net": "+3.3V",
+      "layer": "In2.Cu"
+    }
+  ],
+  "skip_nets": [
+    "/GNSS and antenna/RF_IN",
+    "/GNSS and antenna/RF_OUT_1",
+    "/GNSS and antenna/RF_OUT_2"
+  ],
+  "plane_ties": "first",
+  "attempts": 3,
+  "default_class": {
+    "w": 0.15,
+    "via": 0.45,
+    "drill": 0.3,
+    "alt": [
+      0.127
+    ]
+  },
+  "plane_class": {
+    "w": 0.3,
+    "via": 0.45,
+    "drill": 0.3
+  },
+  "classes": [
+    {
+      "name": "Power",
+      "w": 0.4,
+      "via": 0.5,
+      "drill": 0.3,
+      "alt": [
+        0.3,
+        0.25,
+        0.2
+      ],
+      "nets": [
+        "+5V",
+        "+12V",
+        "+3.3V SW",
+        "VSYS",
+        "VBUS",
+        "/Power input and monitor/VIN_OR",
+        "/Power input and monitor/VIN_SW",
+        "/Power input and monitor/MAIN_IN+",
+        "/Power input and monitor/BKUP_IN+",
+        "Net-(D103-A)",
+        "Net-(U104-Vin+)",
+        "Net-(U101-SW)",
+        "Net-(U102-SW)",
+        "Net-(U103-SW)",
+        "Net-(C110-Pad1)",
+        "/GNSS and antenna/+3V3_GNSS",
+        "/LoRa/+3V3_LORA"
+      ]
+    }
+  ],
+  "router_rules": {
+    "clr": 0.127,
+    "margin": 0.04,
+    "stub_slack": 0.04,
+    "edge": 0.3,
+    "hole_grow": 0.45,
+    "via_hole_gap": 0.3,
+    "min_w": 0.127,
+    "layer_cost": [
+      1.0,
+      1.0
+    ],
+    "esc_len": 1.2,
+    "esc_cost": 4.0,
+    "pth_clr": 0.3,
+    "lattice": 0.1,
+    "via_cost": 28.0,
+    "rip_hist": 1.0,
+    "rip_tries": 6,
+    "rip_repair": 8,
+    "via_hole_pth": true
+  },
+  "escape_pitch": 1.0,
+  "ripup": 600,
+  "zone": {
+    "clearance": 0.2,
+    "min_thickness": 0.2,
+    "thermal_gap": 0.3,
+    "thermal_spoke": 0.4
+  },
+  "jlcpcb": {
+    "source": "https://jlcpcb.com/capabilities/pcb-capabilities",
+    "read_on": "2026-11-17",
+    "note": "Multilayer (4-layer) column, 1 oz outer copper. These are the fab limits written to board setup and the .kicad_dru; the router's own values (router_rules, classes) are looser.",
+    "board_setup": {
+      "min_clearance": 0.09,
+      "min_track_width": 0.09,
+      "min_via_diameter": 0.25,
+      "min_through_hole_diameter": 0.15,
+      "min_via_annular_width": 0.05,
+      "min_hole_clearance": 0.2,
+      "min_hole_to_hole": 0.2,
+      "min_copper_edge_clearance": 0.2,
+      "min_text_height": 1.0,
+      "min_text_thickness": 0.15
+    },
+    "dru": {
+      "pth_hole_to_copper": 0.3,
+      "pad_hole_to_pad_hole": 0.45
+    },
+    "netclass_clearance": 0.125
+  },
+  "partial": true,
+  "priority": [
+    "/I2C_SDA",
+    "/I2C_SCL",
+    "+3.3V SW",
+    "+5V",
+    "VSYS",
+    "/EN_12V",
+    "/IRI_TX",
+    "/IRI_RX",
+    "/IRI_ONOFF",
+    "Net-(JP109-C)",
+    "Net-(JP108-C)",
+    "/WDT_DONE",
+    "/WDT_WAKE",
+    "/GNSS_EN",
+    "/BKUP_SENSE",
+    "/MAIN_SENSE",
+    "/REG_SLEEP",
+    "/EN_5V",
+    "VBUS"
+  ],
+  "_priority_note": "Nets that failed repeatedly in runs 5 to 8 go first, while the board is still empty.",
+  "keepout_anchor": true
+}

@@ -1,0 +1,12 @@
+# KiCad local and generated files
+*-backups/
+*.kicad_prl
+fp-info-cache
+*.lck
+\#auto_saved_files#
+_autosave-*
+# Python
+__pycache__/
+.venv/
+# macOS
+.DS_Store

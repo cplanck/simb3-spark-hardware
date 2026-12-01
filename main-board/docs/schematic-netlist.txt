@@ -1,0 +1,1192 @@
+SIMB3 main board V6.0: schematic netlist, from kicad-cli (240 components, 200 nets)
+
+NETS
+----
++12V                               C120.1 C121.1 C122.1 C123.1 J9.1 L103.2 R111.1
++3.3V                              C6.2 C103.1 C104.1 C127.1 C132.1 C134.1 C135.1 C139.1 C140.1 C141.1 C149.2 C150.2 D106.1 D109.1 J106.3 JP101.2 JP106.1 L101.2 R101.2 R102.2 R120.2 R137.2 R138.2 U3.13 U3.14 U5.5 U16.1 U101.10 U104.6 U106.6 U107.2 U109.24 U110.1 U111.1
++3.3V SW                           C39.1 C144.1 D5.2 FB1.1 IC1.6 J17.1 J111.2 JP105.3 R2.2 R45.2 R51.1 R155.1 R177.1 R178.1 U15.8 U16.5 U16.6 U113.3 U115.1
++5V                                A2.1 A2.2 C14.1 C113.1 C114.1 FB101.2 J106.1 JP105.1 JP106.3 R108.1 R157.1
+/ADDON_AUX                         J106.8 R168.1 U109.13
+/ADDON_EN                          JP107.3 R170.1 U107.25
+/ADDON_STATUS                      R166.2 R167.1 U107.6
+/BKUP_SENSE                        C129.1 R131.2 U107.38
+/BLUE_LED                          R158.2 U107.8
+/BUZZER                            R161.2 U107.26
+/Controller port/A                 D7.1 J9.4 R52.2 U3.12
+/Controller port/B                 D7.2 J9.3 R53.1 U3.11
+/Controller port/ENABLE_12V        R52.1 U5.4
+/CTRL_RX                           R175.2 U107.4
+/EN                                C133.1 JP104.2 R137.1 SW101.1 U107.3 U109.3
+/EN_12V                            R109.1 U5.1 U103.2 U107.12
+/EN_3V3SW                          R31.2 U16.3 U107.16
+/EN_5V                             R103.1 U102.2 U107.31
+GND                                A2.3 A2.4 A2.8 A2.15 A2.18 BT1.2 C6.1 C7.2 C14.2 C39.2 C101.2 C102.2 C103.2 C104.2 C105.2 C106.2 C107.2 C108.2 C111.2 C112.2 C113.2 C114.2 C115.2 C116.2 C117.2 C118.2 C121.2 C122.2 C123.2 C124.2 C125.2 C127.2 C128.2 C129.2 C130.2 C131.2 C132.2 C133.2 C134.2 C135.2 C136.2 C137.2 C138.2 C139.2 C140.2 C141.2 C142.2 C143.2 C144.2 C145.2 C146.2 C147.2 C148.2 D2.1 D3.1 D6.1 D7.3 D105.2 D108.1 FB2.1 H1.1 H2.1 H3.1 H4.1 IC1.2 J9.2 J12.2 J14.1 J14.3 J17.4 J101.2 J102.2 J103.A1 J103.A12 J103.B1 J103.B12 J103.S1 J104.4 J106.2 J111.1 J111.5 J111.6 Q103.2 Q105.2 Q106.2 Q107.2 R9.2 R10.2 R31.1 R37.2 R39.1 R42.1 R50.2 R53.2 R103.2 R107.2 R108.2 R109.2 R113.2 R115.2 R124.2 R130.2 R132.2 R134.2 R136.2 R139.2 R140.2 R144.2 R146.2 R147.2 R149.2 R151.2 R153.2 R154.2 R159.2 R162.2 R164.2 R167.2 R168.2 R170.2 R171.2 R176.2 SW101.2 SW102.2 U3.4 U3.5 U3.6 U3.7 U5.2 U15.5 U16.2 U17.1 U17.10 U17.12 U101.1 U101.4 U101.5 U101.6 U101.11 U102.4 U103.4 U104.1 U104.2 U104.7 U105.2 U106.2 U107.1 U107.40 U107.41 U108.2 U109.2 U109.12 U109.21 U110.2 U111.2 U112.1 U112.2 U112.3 U112.4 U112.5 U112.10 U112.11 U112.12 U112.20 U112.22 U113.4 U114.3 U114.5 U114.7 U114.8 U114.9 U115.2
+/GNSS and antenna/+3V3_GNSS        C148.1 Q108.1 Q109.1 R172.2 R173.2 U17.7 U17.8 U115.5 U115.6
+/GNSS and antenna/GPS_TIMEPULSE    R48.1 U17.4
+/GNSS and antenna/GPS_V_BCKP       BT1.1 C7.1 R49.2 U17.6
+/GNSS and antenna/RF_IN            IC1.5 J12.1
+/GNSS and antenna/RF_OUT_1         IC1.1 J14.2
+/GNSS and antenna/RF_OUT_2         IC1.3 U17.11
+/GNSS_EN                           R171.1 U109.9 U115.3
+/I2C_SCL                           J111.4 Q109.3 R178.2 U14.10 U104.5 U107.29 U109.22 U113.2 U114.2
+/I2C_SDA                           J111.3 Q108.3 R177.2 U14.9 U104.4 U107.28 U109.23 U113.1 U114.4
+/IRI_ONOFF                         A2.5 JP107.1 R42.2 R50.1 R174.1 U107.32
+/IRI_RX                            JP108.1 R163.2 U107.35
+/IRI_TX                            JP2.2 JP109.1 R164.1 U107.34
+/LoRa/+3V3_LORA                    C142.1 C143.1 R152.2 U111.5 U111.6 U112.9
+/LORA_BUSY                         U107.30 U112.14
+/LORA_DIO1                         R153.1 U107.22 U112.13
+/LORA_EN                           R151.1 U109.6 U111.3
+/LORA_MISO                         U107.21 U112.16
+/LORA_MOSI                         U107.19 U112.17
+/LORA_NRST                         U109.8 U112.15
+/LORA_NSS                          R152.1 U107.18 U112.19
+/LORA_RXEN                         R154.1 U109.7 U112.6
+/LORA_SCK                          U107.20 U112.18
+/MAIN_OK                           D106.2 R133.2 R134.1 U107.10
+/MAIN_SENSE                        C128.1 R125.2 U107.39
+/MAXB_RX                           D109.2 R156.2 U107.11
+/MEAS_EN                           Q103.1 Q105.1 R132.1 U109.10
+/Power input and monitor/BKUP_IN+  J102.1 JP102.1 Q101.2 Q104.2 R127.1
+/Power input and monitor/INA_VBUS  R126.2 U104.8
+/Power input and monitor/MAIN_IN+  D101.2 D102.2 J101.1 Q102.2 R121.1 R133.1
+/Power input and monitor/VIN_OR    D101.1 D103.1 D105.1 J110.1 JP110.1
+/Power input and monitor/VIN_SW    C124.1 D104.1 J110.2 JP110.2 R116.1 R117.1 R118.1
+/Pyranometer ADC/AGND              C40.2 C41.1 FB2.2 U14.3
+/Pyranometer ADC/AVDD              C40.1 C41.2 FB1.2 U14.8
+/REG_SLEEP                         JP101.1 R101.1 U101.8 U107.23
+/SPARE2_RX                         JP108.3 U107.17
+/SPARE2_TX                         JP109.3 U107.33
+/SPARE_RX                          R143.2 TP104.1 U107.36
+/SPARE_TX                          TP103.1 U107.37
+/Top string and switched 3V3/TOP_STRING_A JP3.3 U15.6
+/Top string and switched 3V3/TOP_STRING_B J17.3 U15.7
+/TOP_DE                            R39.2 U15.3 U107.7
+/TOP_DI                            R176.1 U15.4 U107.24
+/TOP_nRE                           R51.2 U15.2 U109.11
+/TOP_RO_OW                         JP3.1 R45.1 U15.1 U107.5
+/USB_PRESENT                       JP103.1 R135.2 R136.1 U106.3
+VBUS                               C138.1 D104.2 D107.2 J103.A4 J103.A9 J103.B4 J103.B9 R135.1 U108.5
+VSYS                               C101.1 C102.1 C105.1 C106.1 C107.1 C115.1 C116.1 C117.1 R117.2 R119.1 U101.2 U101.3 U102.3 U103.3
+/WDT_DONE                          R149.1 U107.15 U110.4
+/WDT_WAKE                          R150.2 U107.9
+Net-(A2-DF_DTR)                    A2.14 R9.1
+Net-(A2-DF_RTS)                    A2.13 R10.1
+Net-(A2-DF_S_RX)                   A2.7 JP4.1
+Net-(A2-DF_S_TX)                   A2.6 JP2.1
+Net-(A2-NETWORK_AVAILABLE)         A2.19 R7.1
+Net-(A2-SUPPLY_OUT)                A2.20 R8.1
+Net-(C109-Pad2)                    C109.2 R104.1
+Net-(C110-Pad1)                    C110.1 C111.1 C112.1 FB101.1 L102.2 R105.1
+Net-(C119-Pad2)                    C119.2 R110.1
+Net-(C125-Pad1)                    C125.1 R116.2
+Net-(D102-K)                       D102.1 R114.2
+Net-(D103-A)                       D103.2 JP102.2 Q101.3
+Net-(D107-K)                       C130.1 D107.1 U105.1 U105.3
+Net-(D108-A)                       D108.2 R145.2
+Net-(D2-A)                         D2.2 R7.2
+Net-(D3-A)                         D3.2 R8.2
+Net-(D5-K)                         D5.1 R49.1
+Net-(D6-A)                         D6.2 R48.2
+Net-(IC1-CTRL)                     IC1.4 R174.2
+Net-(J103-CC1)                     J103.A5 R139.1
+Net-(J103-CC2)                     J103.B5 R140.1
+Net-(J103-D+-PadA6)                J103.A6 J103.B6 R142.1 U108.3 U108.4
+Net-(J103-D--PadA7)                J103.A7 J103.B7 R141.1 U108.1 U108.6
+Net-(J104-Pin_1)                   C147.1 J104.1 JP105.2
+Net-(J104-Pin_2)                   J104.2 R156.1
+Net-(J105-Pin_1)                   J105.1 R157.2
+Net-(J105-Pin_2)                   J105.2 Q106.3
+Net-(J106-Pin_4)                   J106.4 R165.2
+Net-(J106-Pin_5)                   J106.5 R169.2
+Net-(J106-Pin_6)                   J106.6 JP107.2
+Net-(J106-Pin_7)                   J106.7 R166.1
+Net-(JP103-B)                      JP103.2 R143.1
+Net-(JP104-A)                      JP104.1 R148.2
+Net-(JP106-C)                      JP106.2 LS101.1 R160.1
+Net-(JP108-C)                      JP108.2 R169.1
+Net-(JP109-C)                      JP109.2 R165.1
+Net-(JP3-C)                        J17.2 JP3.2
+Net-(JP4-B)                        JP4.2 R163.1
+Net-(LS101--)                      LS101.2 Q107.3 R160.2
+Net-(Q101-G)                       Q101.1 R114.1 R115.1
+Net-(Q102-D)                       Q102.3 R123.1 R126.1
+Net-(Q102-G)                       Q102.1 R121.2 R122.1
+Net-(Q103-D)                       Q103.3 R122.2
+Net-(Q104-D)                       Q104.3 R129.1
+Net-(Q104-G)                       Q104.1 R127.2 R128.1
+Net-(Q105-D)                       Q105.3 R128.2
+Net-(Q106-G)                       Q106.1 R158.1 R159.1
+Net-(Q107-G)                       Q107.1 R161.1 R162.1
+Net-(Q108-S)                       Q108.2 R172.1 U17.16
+Net-(Q109-S)                       Q109.2 R173.1 U17.17
+Net-(R105-Pad2)                    R105.2 R106.1
+Net-(R111-Pad2)                    R111.2 R112.1
+Net-(R123-Pad2)                    R123.2 R124.1 R125.1
+Net-(R129-Pad2)                    R129.2 R130.1 R131.1
+Net-(U101-PG)                      R102.1 U101.7
+Net-(U101-SW)                      L101.1 U101.9
+Net-(U102-BST)                     C109.1 U102.6
+Net-(U102-FB)                      C110.2 R106.2 R107.1 U102.8
+Net-(U102-SS)                      C108.1 U102.7
+Net-(U102-SW)                      L102.1 R104.2 U102.5
+Net-(U103-BST)                     C119.1 U103.6
+Net-(U103-FB)                      C120.2 R112.2 R113.1 U103.8
+Net-(U103-SS)                      C118.1 U103.7
+Net-(U103-SW)                      L103.1 R110.2 U103.5
+Net-(U104-Vin+)                    C126.1 R118.2 U104.10
+Net-(U104-Vin-)                    C126.2 R119.2 U104.9
+Net-(U104-~{Alert})                R120.1 U104.3
+Net-(U105-VOUT)                    C131.1 U105.5 U106.1
+Net-(U107-IO0)                     R138.1 SW102.1 U107.27
+Net-(U107-USB_D+)                  C137.1 R142.2 U107.14
+Net-(U107-USB_D-)                  C136.1 R141.2 U107.13
+Net-(U109-P00)                     R144.1 R145.1 U109.4
+Net-(U109-P01)                     TP101.1 U109.5
+Net-(U109-P11)                     TP102.1 U109.14
+Net-(U110-DELAY/M_RST)             R146.1 R147.1 U110.3
+Net-(U110-WAKE)                    R150.1 U110.5
+Net-(U110-~{RST})                  R148.1 U110.6
+Net-(U111-CT)                      C150.1 U111.4
+Net-(U112-DIO2)                    U112.7 U112.8
+Net-(U114-CSB)                     C145.1 C146.1 R155.2 U114.1 U114.6 U114.10
+Net-(U14-ADDR)                     R37.1 U14.1
+Net-(U14-AIN0)                     J1.4 U14.4
+Net-(U14-AIN1)                     J1.3 U14.5
+Net-(U14-AIN2)                     J1.2 U14.6
+Net-(U14-AIN3)                     J1.1 U14.7
+Net-(U14-ALERT/RDY)                R2.1 U14.2
+Net-(U16-CT)                       C149.1 U16.4
+Net-(U3-RO)                        R175.1 U3.2
+Net-(U3-~{RE})                     U3.3 U5.3 U5.6
+unconnected-(A2-DF_CTS-Pad11)      A2.11
+unconnected-(A2-DF_DCD-Pad9)       A2.9
+unconnected-(A2-DF_DSR-Pad10)      A2.10
+unconnected-(A2-DF_RI-Pad12)       A2.12
+unconnected-(A2-RES-Pad16)         A2.16
+unconnected-(A2-RES-Pad17)         A2.17
+unconnected-(J103-RX1+-PadB11)     J103.B11
+unconnected-(J103-RX1--PadB10)     J103.B10
+unconnected-(J103-RX2+-PadA11)     J103.A11
+unconnected-(J103-RX2--PadA10)     J103.A10
+unconnected-(J103-SBU1-PadA8)      J103.A8
+unconnected-(J103-SBU2-PadB8)      J103.B8
+unconnected-(J103-TX1+-PadA2)      J103.A2
+unconnected-(J103-TX1--PadA3)      J103.A3
+unconnected-(J103-TX2+-PadB2)      J103.B2
+unconnected-(J103-TX2--PadB3)      J103.B3
+unconnected-(J104-Pin_3-Pad3)      J104.3
+unconnected-(U102-RT-Pad1)         U102.1
+unconnected-(U103-RT-Pad1)         U103.1
+unconnected-(U105-NC-Pad4)         U105.4
+unconnected-(U106-CT-Pad4)         U106.4
+unconnected-(U106-QOD-Pad5)        U106.5
+unconnected-(U109-P12-Pad15)       U109.15
+unconnected-(U109-P13-Pad16)       U109.16
+unconnected-(U109-P14-Pad17)       U109.17
+unconnected-(U109-P15-Pad18)       U109.18
+unconnected-(U109-P16-Pad19)       U109.19
+unconnected-(U109-P17-Pad20)       U109.20
+unconnected-(U109-~{INT}-Pad1)     U109.1
+unconnected-(U112-ANT-Pad21)       U112.21
+unconnected-(U115-CT-Pad4)         U115.4
+unconnected-(U17-EXTINT-Pad5)      U17.5
+unconnected-(U17-LNA_EN-Pad13)     U17.13
+unconnected-(U17-RXD-Pad3)         U17.3
+unconnected-(U17-TXD-Pad2)         U17.2
+unconnected-(U17-VCC_RF-Pad14)     U17.14
+unconnected-(U17-VIO_SEL-Pad15)    U17.15
+unconnected-(U17-~{RESET}-Pad9)    U17.9
+unconnected-(U17-~{SAFEBOOT}-Pad18) U17.18
+unconnected-(U3-NC-Pad1)           U3.1
+unconnected-(U3-NC_1-Pad8)         U3.8
+unconnected-(U3-Y-Pad9)            U3.9
+unconnected-(U3-Z-Pad10)           U3.10
+
+COMPONENTS (pin: net)
+----
+A2  SS4-10-3.00-L-D-K-TR socket (9603N)  [buoy_node:Iridium_9603]  LCSC C5337023  sheet /Iridium/
+    1    EXT_PWR            +5V
+    2    EXT_PWR            +5V
+    3    EXT_GND            GND
+    4    EXT_GND            GND
+    5    ON/~{OFF}          /IRI_ONOFF
+    6    DF_S_TX            Net-(A2-DF_S_TX)
+    7    DF_S_RX            Net-(A2-DF_S_RX)
+    8    SIG_GND            GND
+    9    DF_DCD             unconnected-(A2-DF_DCD-Pad9)
+    10   DF_DSR             unconnected-(A2-DF_DSR-Pad10)
+    11   DF_CTS             unconnected-(A2-DF_CTS-Pad11)
+    12   DF_RI              unconnected-(A2-DF_RI-Pad12)
+    13   DF_RTS             Net-(A2-DF_RTS)
+    14   DF_DTR             Net-(A2-DF_DTR)
+    15   SIG_GND            GND
+    16   RES                unconnected-(A2-RES-Pad16)
+    17   RES                unconnected-(A2-RES-Pad17)
+    18   SIG_GND            GND
+    19   NETWORK_AVAILABLE  Net-(A2-NETWORK_AVAILABLE)
+    20   SUPPLY_OUT         Net-(A2-SUPPLY_OUT)
+BT1  Keystone 2998, 6.8 mm cell  [Battery:BatteryHolder_Keystone_2998_1x6.8mm]  LCSC C238096  sheet /GNSS and antenna/
+    1    +                  /GNSS and antenna/GPS_V_BCKP
+    2    -                  GND
+C6  1 uF  [Capacitor_SMD:C_0805_2012Metric]  LCSC C28323  sheet /Top string and switched 3V3/
+    1                       GND
+    2                       +3.3V
+C7  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /GNSS and antenna/
+    1                       /GNSS and antenna/GPS_V_BCKP
+    2                       GND
+C14  100uF 6.3V  [Capacitor_SMD:C_1206_3216Metric]  LCSC C15008  sheet /Iridium/
+    1                       +5V
+    2                       GND
+C39  10 uF  [Capacitor_SMD:C_0805_2012Metric]  LCSC C15850  sheet /Pyranometer ADC/
+    1                       +3.3V SW
+    2                       GND
+C40  0.1 uF  [Capacitor_SMD:C_0805_2012Metric]  LCSC C49678  sheet /Pyranometer ADC/
+    1                       /Pyranometer ADC/AVDD
+    2                       /Pyranometer ADC/AGND
+C41  10 uF  [Capacitor_SMD:C_0805_2012Metric]  LCSC C15850  sheet /Pyranometer ADC/
+    1                       /Pyranometer ADC/AGND
+    2                       /Pyranometer ADC/AVDD
+C101  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C102  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C103  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /Regulators/
+    1                       +3.3V
+    2                       GND
+C104  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /Regulators/
+    1                       +3.3V
+    2                       GND
+C105  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C106  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C107  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C108  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       Net-(U102-SS)
+    2                       GND
+C109  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       Net-(U102-BST)
+    2                       Net-(C109-Pad2)
+C110  10pF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C1634  sheet /Regulators/ DNP not-in-BOM
+    1                       Net-(C110-Pad1)
+    2                       Net-(U102-FB)
+C111  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /Regulators/
+    1                       Net-(C110-Pad1)
+    2                       GND
+C112  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /Regulators/
+    1                       Net-(C110-Pad1)
+    2                       GND
+C113  470uF  [Capacitor_SMD:CP_Elec_6.3x7.7]  LCSC C46550459  sheet /Regulators/
+    1                       +5V
+    2                       GND
+C114  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       +5V
+    2                       GND
+C115  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C116  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C117  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       VSYS
+    2                       GND
+C118  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       Net-(U103-SS)
+    2                       GND
+C119  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Regulators/
+    1                       Net-(U103-BST)
+    2                       Net-(C119-Pad2)
+C120  10pF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C1634  sheet /Regulators/
+    1                       +12V
+    2                       Net-(U103-FB)
+C121  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /Regulators/
+    1                       +12V
+    2                       GND
+C122  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /Regulators/
+    1                       +12V
+    2                       GND
+C123  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /Regulators/
+    1                       +12V
+    2                       GND
+C124  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /Power input and monitor/
+    1                       /Power input and monitor/VIN_SW
+    2                       GND
+C125  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /Power input and monitor/ DNP not-in-BOM
+    1                       Net-(C125-Pad1)
+    2                       GND
+C126  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Power input and monitor/
+    1                       Net-(U104-Vin+)
+    2                       Net-(U104-Vin-)
+C127  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Power input and monitor/
+    1                       +3.3V
+    2                       GND
+C128  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Power input and monitor/
+    1                       /MAIN_SENSE
+    2                       GND
+C129  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Power input and monitor/
+    1                       /BKUP_SENSE
+    2                       GND
+C130  1uF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C15849  sheet /Power input and monitor/
+    1                       Net-(D107-K)
+    2                       GND
+C131  1uF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C15849  sheet /Power input and monitor/
+    1                       Net-(U105-VOUT)
+    2                       GND
+C132  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Power input and monitor/
+    1                       +3.3V
+    2                       GND
+C133  1uF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C15849  sheet /MCU and USB/
+    1                       /EN
+    2                       GND
+C134  22uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C12891  sheet /MCU and USB/
+    1                       +3.3V
+    2                       GND
+C135  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /MCU and USB/
+    1                       +3.3V
+    2                       GND
+C136  10pF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C1634  sheet /MCU and USB/ DNP not-in-BOM
+    1                       Net-(U107-USB_D-)
+    2                       GND
+C137  10pF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C1634  sheet /MCU and USB/ DNP not-in-BOM
+    1                       Net-(U107-USB_D+)
+    2                       GND
+C138  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /MCU and USB/
+    1                       VBUS
+    2                       GND
+C139  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /IO expander and status LED/
+    1                       +3.3V
+    2                       GND
+C140  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Watchdog and reset/
+    1                       +3.3V
+    2                       GND
+C141  1uF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C15849  sheet /LoRa/
+    1                       +3.3V
+    2                       GND
+C142  10uF  [Capacitor_SMD:C_1206_3216Metric]  LCSC C13585  sheet /LoRa/
+    1                       /LoRa/+3V3_LORA
+    2                       GND
+C143  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /LoRa/
+    1                       /LoRa/+3V3_LORA
+    2                       GND
+C144  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Air sensors/
+    1                       +3.3V SW
+    2                       GND
+C145  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Air sensors/
+    1                       Net-(U114-CSB)
+    2                       GND
+C146  100nF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C14663  sheet /Air sensors/
+    1                       Net-(U114-CSB)
+    2                       GND
+C147  1uF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C15849  sheet /Maxbotix, LED and buzzer/
+    1                       Net-(J104-Pin_1)
+    2                       GND
+C148  1uF  [Capacitor_SMD:C_0603_1608Metric]  LCSC C15849  sheet /GNSS and antenna/
+    1                       /GNSS and antenna/+3V3_GNSS
+    2                       GND
+C149  1nF  [Capacitor_SMD:C_0402_1005Metric]  LCSC C1523  sheet /Top string and switched 3V3/
+    1                       Net-(U16-CT)
+    2                       +3.3V
+C150  1nF  [Capacitor_SMD:C_0402_1005Metric]  LCSC C1523  sheet /LoRa/
+    1                       Net-(U111-CT)
+    2                       +3.3V
+D2  SAT  [LED_SMD:LED_0805_2012Metric]  LCSC C2297  sheet /Iridium/
+    1    K                  GND
+    2    A                  Net-(D2-A)
+D3  PWR  [LED_SMD:LED_0805_2012Metric]  LCSC C84256  sheet /Iridium/
+    1    K                  GND
+    2    A                  Net-(D3-A)
+D5  B5819W  [Diode_SMD:D_SOD-123]  LCSC C8598  sheet /GNSS and antenna/
+    1    K                  Net-(D5-K)
+    2    A                  +3.3V SW
+D6  GPS red  [LED_SMD:LED_0402_1005Metric]  LCSC C71911  sheet /GNSS and antenna/
+    1    K                  GND
+    2    A                  Net-(D6-A)
+D7  PSM712  [Package_TO_SOT_SMD:SOT-23]  LCSC C32677  sheet /Controller port/
+    1    A1                 /Controller port/A
+    2    A2                 /Controller port/B
+    3    common             GND
+D101  PMEG6030ELP  [Diode_SMD:D_SOD-128]  LCSC C2908821  sheet /Power input and monitor/
+    1    K                  /Power input and monitor/VIN_OR
+    2    A                  /Power input and monitor/MAIN_IN+
+D102  1N4148W  [Diode_SMD:D_SOD-123]  LCSC C81598  sheet /Power input and monitor/
+    1    K                  Net-(D102-K)
+    2    A                  /Power input and monitor/MAIN_IN+
+D103  PMEG6030ELP  [Diode_SMD:D_SOD-128]  LCSC C2908821  sheet /Power input and monitor/
+    1    K                  /Power input and monitor/VIN_OR
+    2    A                  Net-(D103-A)
+D104  PMEG6030ELP  [Diode_SMD:D_SOD-128]  LCSC C2908821  sheet /Power input and monitor/
+    1    K                  /Power input and monitor/VIN_SW
+    2    A                  VBUS
+D105  SMAJ20A  [Diode_SMD:D_SMA]  LCSC C148209  sheet /Power input and monitor/
+    1    K                  /Power input and monitor/VIN_OR
+    2    A                  GND
+D106  BAS70H  [Diode_SMD:D_SOD-123F]  LCSC C426766  sheet /Power input and monitor/
+    1    K                  +3.3V
+    2    A                  /MAIN_OK
+D107  B5819W  [Diode_SMD:D_SOD-123]  LCSC C8598  sheet /Power input and monitor/
+    1    K                  Net-(D107-K)
+    2    A                  VBUS
+D108  STATUS red  [LED_SMD:LED_0603_1608Metric]  LCSC C2286  sheet /IO expander and status LED/
+    1    K                  GND
+    2    A                  Net-(D108-A)
+D109  1N5819WS  [Diode_SMD:D_SOD-323]  LCSC C191023  sheet /Maxbotix, LED and buzzer/
+    1    K                  +3.3V
+    2    A                  /MAXB_RX
+FB1  1.5k@100MHz  [Resistor_SMD:R_0805_2012Metric]  LCSC C96710  sheet /Pyranometer ADC/
+    1                       +3.3V SW
+    2                       /Pyranometer ADC/AVDD
+FB2  1.5k@100MHz  [Resistor_SMD:R_0805_2012Metric]  LCSC C96710  sheet /Pyranometer ADC/
+    1                       GND
+    2                       /Pyranometer ADC/AGND
+FB101  BLM31PG330SN1L  [Inductor_SMD:L_1206_3216Metric]  LCSC C74090  sheet /Regulators/
+    1                       Net-(C110-Pad1)
+    2                       +5V
+H1  M3  [MountingHole:MountingHole_3.2mm_M3_DIN965_Pad]  LCSC -  sheet /Test pads/ not-in-BOM
+    1    1                  GND
+H2  M3  [MountingHole:MountingHole_3.2mm_M3_DIN965_Pad]  LCSC -  sheet /Test pads/ not-in-BOM
+    1    1                  GND
+H3  M3  [MountingHole:MountingHole_3.2mm_M3_DIN965_Pad]  LCSC -  sheet /Test pads/ not-in-BOM
+    1    1                  GND
+H4  M3  [MountingHole:MountingHole_3.2mm_M3_DIN965_Pad]  LCSC -  sheet /Test pads/ not-in-BOM
+    1    1                  GND
+IC1  PE4259-63  [Package_TO_SOT_SMD:SOT-363_SC-70-6]  LCSC C470892  sheet /GNSS and antenna/
+    1    RF1                /GNSS and antenna/RF_OUT_1
+    2    GND                GND
+    3    RF2                /GNSS and antenna/RF_OUT_2
+    4    CTRL               Net-(IC1-CTRL)
+    5    RFC                /GNSS and antenna/RF_IN
+    6    VDD                +3.3V SW
+J1  KF128-2.54-4P  [easyeda:CONN-TH_4P-P2.54_KF128-2.54-4P]  LCSC C474922  sheet /Pyranometer ADC/
+    1    1                  Net-(U14-AIN3)
+    2    2                  Net-(U14-AIN2)
+    3    3                  Net-(U14-AIN1)
+    4    4                  Net-(U14-AIN0)
+J9  CONTROLLER KF128-2.54-4P  [easyeda:CONN-TH_4P-P2.54_KF128-2.54-4P]  LCSC C474922  sheet /Controller port/
+    1    1                  +12V
+    2    2                  GND
+    3    3                  /Controller port/B
+    4    4                  /Controller port/A
+J12  SMA 132134  [Connector_Coaxial:SMA_Amphenol_132134-11_Vertical]  LCSC C3174425  sheet /GNSS and antenna/
+    1    In                 /GNSS and antenna/RF_IN
+    2    Ext                GND
+J14  U.FL-R-SMT-1_10_  [buoy_node:HRS_U.FL-R-SMT-1_10_]  LCSC C88373  sheet /GNSS and antenna/
+    1                       GND
+    2                       /GNSS and antenna/RF_OUT_1
+    3                       GND
+J17  KF128-2.54-4P  [easyeda:CONN-TH_4P-P2.54_KF128-2.54-4P]  LCSC C474922  sheet /Top string and switched 3V3/
+    1    1                  +3.3V SW
+    2    2                  Net-(JP3-C)
+    3    3                  /Top string and switched 3V3/TOP_STRING_B
+    4    4                  GND
+J101  MAIN 9-18V  [easyeda:CONN-TH_P2.54_KF128-2.54-2P]  LCSC C474920  sheet /Power input and monitor/
+    1    Pin_1              /Power input and monitor/MAIN_IN+
+    2    Pin_2              GND
+J102  BACKUP 9V  [easyeda:CONN-TH_P2.54_KF128-2.54-2P]  LCSC C474920  sheet /Power input and monitor/
+    1    Pin_1              /Power input and monitor/BKUP_IN+
+    2    Pin_2              GND
+J103  TYPE-C-31-M-06  [easyeda:TYPE-C-USB-SMD_TYPE-C-31-M-06]  LCSC C129019  sheet /MCU and USB/
+    A1   GND                GND
+    A2   TX1+               unconnected-(J103-TX1+-PadA2)
+    A3   TX1-               unconnected-(J103-TX1--PadA3)
+    A4   VBUS               VBUS
+    A5   CC1                Net-(J103-CC1)
+    A6   D+                 Net-(J103-D+-PadA6)
+    A7   D-                 Net-(J103-D--PadA7)
+    A8   SBU1               unconnected-(J103-SBU1-PadA8)
+    A9   VBUS               VBUS
+    A10  RX2-               unconnected-(J103-RX2--PadA10)
+    A11  RX2+               unconnected-(J103-RX2+-PadA11)
+    A12  GND                GND
+    B1   GND                GND
+    B2   TX2+               unconnected-(J103-TX2+-PadB2)
+    B3   TX2-               unconnected-(J103-TX2--PadB3)
+    B4   VBUS               VBUS
+    B5   CC2                Net-(J103-CC2)
+    B6   D+                 Net-(J103-D+-PadA6)
+    B7   D-                 Net-(J103-D--PadA7)
+    B8   SBU2               unconnected-(J103-SBU2-PadB8)
+    B9   VBUS               VBUS
+    B10  RX1-               unconnected-(J103-RX1--PadB10)
+    B11  RX1+               unconnected-(J103-RX1+-PadB11)
+    B12  GND                GND
+    S1   SHIELD             GND
+J104  KF128-2.54-4P  [easyeda:CONN-TH_4P-P2.54_KF128-2.54-4P]  LCSC C474922  sheet /Maxbotix, LED and buzzer/
+    1    Pin_1              Net-(J104-Pin_1)
+    2    Pin_2              Net-(J104-Pin_2)
+    3    Pin_3              unconnected-(J104-Pin_3-Pad3)
+    4    Pin_4              GND
+J105  KF128-2.54-2P  [easyeda:CONN-TH_P2.54_KF128-2.54-2P]  LCSC C474920  sheet /Maxbotix, LED and buzzer/
+    1    Pin_1              Net-(J105-Pin_1)
+    2    Pin_2              Net-(J105-Pin_2)
+J106  MODEM ADD-ON  [Connector_PinHeader_2.54mm:PinHeader_1x08_P2.54mm_Vertical]  LCSC -  sheet /Iridium/ DNP not-in-BOM
+    1    Pin_1              +5V
+    2    Pin_2              GND
+    3    Pin_3              +3.3V
+    4    Pin_4              Net-(J106-Pin_4)
+    5    Pin_5              Net-(J106-Pin_5)
+    6    Pin_6              Net-(J106-Pin_6)
+    7    Pin_7              Net-(J106-Pin_7)
+    8    Pin_8              /ADDON_AUX
+J110  SWITCH KF128-2.54-2P  [easyeda:CONN-TH_P2.54_KF128-2.54-2P]  LCSC C474920  sheet /Power input and monitor/
+    1    Pin_1              /Power input and monitor/VIN_OR
+    2    Pin_2              /Power input and monitor/VIN_SW
+J111  QWIIC I2C  [easyeda:CONN-SMD_4P-P1.00_SM04B-SRSS-TB-LF-SN]  LCSC C160404  sheet /Test pads/
+    1    GND                GND
+    2    3V3                +3.3V SW
+    3    SDA                /I2C_SDA
+    4    SCL                /I2C_SCL
+    5    MP                 GND
+    6    MP                 GND
+JP2  IRI TX  [Jumper:SolderJumper-2_P1.3mm_Bridged2Bar_RoundedPad1.0x1.5mm]  LCSC -  sheet /Iridium/ not-in-BOM
+    1    A                  Net-(A2-DF_S_TX)
+    2    B                  /IRI_TX
+JP3  OW/485  [Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm]  LCSC -  sheet /Top string and switched 3V3/ not-in-BOM
+    1    A                  /TOP_RO_OW
+    2    C                  Net-(JP3-C)
+    3    B                  /Top string and switched 3V3/TOP_STRING_A
+JP4  IRI RX  [Jumper:SolderJumper-2_P1.3mm_Bridged2Bar_RoundedPad1.0x1.5mm]  LCSC -  sheet /Iridium/ not-in-BOM
+    1    A                  Net-(A2-DF_S_RX)
+    2    B                  Net-(JP4-B)
+JP101  no sleep  [Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm]  LCSC -  sheet /Regulators/ not-in-BOM
+    1    A                  /REG_SLEEP
+    2    B                  +3.3V
+JP102  bypass  [Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm]  LCSC -  sheet /Power input and monitor/ not-in-BOM
+    1    A                  /Power input and monitor/BKUP_IN+
+    2    B                  Net-(D103-A)
+JP103  cut = off  [Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm]  LCSC -  sheet /MCU and USB/ not-in-BOM
+    1    A                  /USB_PRESENT
+    2    B                  Net-(JP103-B)
+JP104  WDT  [Jumper:SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm]  LCSC -  sheet /Watchdog and reset/ not-in-BOM
+    1    A                  Net-(JP104-A)
+    2    B                  /EN
+JP105  5V / 3V3 SW  [Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm]  LCSC -  sheet /Maxbotix, LED and buzzer/ not-in-BOM
+    1    A                  +5V
+    2    C                  Net-(J104-Pin_1)
+    3    B                  +3.3V SW
+JP106  3V3 / 5V  [Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm]  LCSC -  sheet /Maxbotix, LED and buzzer/ not-in-BOM
+    1    A                  +3.3V
+    2    C                  Net-(JP106-C)
+    3    B                  +5V
+JP107  ADD-ON EN  [Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm]  LCSC -  sheet /Iridium/ not-in-BOM
+    1    A                  /IRI_ONOFF
+    2    C                  Net-(J106-Pin_6)
+    3    B                  /ADDON_EN
+JP108  ADD-ON RX  [Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm]  LCSC -  sheet /Iridium/ not-in-BOM
+    1    A                  /IRI_RX
+    2    C                  Net-(JP108-C)
+    3    B                  /SPARE2_RX
+JP109  ADD-ON TX  [Jumper:SolderJumper-3_P1.3mm_Bridged12_RoundedPad1.0x1.5mm]  LCSC -  sheet /Iridium/ not-in-BOM
+    1    A                  /IRI_TX
+    2    C                  Net-(JP109-C)
+    3    B                  /SPARE2_TX
+JP110  SW BYPASS  [Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm]  LCSC -  sheet /Power input and monitor/ not-in-BOM
+    1    A                  /Power input and monitor/VIN_OR
+    2    B                  /Power input and monitor/VIN_SW
+L101  10uH  [Inductor_SMD:L_Changjiang_FXL0420]  LCSC C177242  sheet /Regulators/
+    1    1                  Net-(U101-SW)
+    2    2                  +3.3V
+L102  10uH  [Inductor_SMD:L_Changjiang_FXL0630]  LCSC C167223  sheet /Regulators/
+    1    1                  Net-(U102-SW)
+    2    2                  Net-(C110-Pad1)
+L103  10uH  [Inductor_SMD:L_Changjiang_FXL0630]  LCSC C167223  sheet /Regulators/
+    1    1                  Net-(U103-SW)
+    2    2                  +12V
+LS101  PKLCS1212E40A1-R1  [easyeda:BUZ-SMD_PKLCS1212E40A1-R1]  LCSC C441747  sheet /Maxbotix, LED and buzzer/
+    1    +                  Net-(JP106-C)
+    2    -                  Net-(LS101--)
+Q101  AO3407A  [Package_TO_SOT_SMD:SOT-23]  LCSC C15155  sheet /Power input and monitor/
+    1    G                  Net-(Q101-G)
+    2    S                  /Power input and monitor/BKUP_IN+
+    3    D                  Net-(D103-A)
+Q102  AO3401A  [Package_TO_SOT_SMD:SOT-23]  LCSC C15127  sheet /Power input and monitor/
+    1    G                  Net-(Q102-G)
+    2    S                  /Power input and monitor/MAIN_IN+
+    3    D                  Net-(Q102-D)
+Q103  2N7002  [Package_TO_SOT_SMD:SOT-23]  LCSC C8545  sheet /Power input and monitor/
+    1    G                  /MEAS_EN
+    2    S                  GND
+    3    D                  Net-(Q103-D)
+Q104  AO3401A  [Package_TO_SOT_SMD:SOT-23]  LCSC C15127  sheet /Power input and monitor/
+    1    G                  Net-(Q104-G)
+    2    S                  /Power input and monitor/BKUP_IN+
+    3    D                  Net-(Q104-D)
+Q105  2N7002  [Package_TO_SOT_SMD:SOT-23]  LCSC C8545  sheet /Power input and monitor/
+    1    G                  /MEAS_EN
+    2    S                  GND
+    3    D                  Net-(Q105-D)
+Q106  AO3400A  [Package_TO_SOT_SMD:SOT-23]  LCSC C20917  sheet /Maxbotix, LED and buzzer/
+    1    G                  Net-(Q106-G)
+    2    S                  GND
+    3    D                  Net-(J105-Pin_2)
+Q107  AO3400A  [Package_TO_SOT_SMD:SOT-23]  LCSC C20917  sheet /Maxbotix, LED and buzzer/
+    1    G                  Net-(Q107-G)
+    2    S                  GND
+    3    D                  Net-(LS101--)
+Q108  BSS138  [Package_TO_SOT_SMD:SOT-23]  LCSC C40912  sheet /GNSS and antenna/
+    1    G                  /GNSS and antenna/+3V3_GNSS
+    2    S                  Net-(Q108-S)
+    3    D                  /I2C_SDA
+Q109  BSS138  [Package_TO_SOT_SMD:SOT-23]  LCSC C40912  sheet /GNSS and antenna/
+    1    G                  /GNSS and antenna/+3V3_GNSS
+    2    S                  Net-(Q109-S)
+    3    D                  /I2C_SCL
+R2  10k  [Resistor_SMD:R_0805_2012Metric]  LCSC C17414  sheet /Pyranometer ADC/
+    1                       Net-(U14-ALERT/RDY)
+    2                       +3.3V SW
+R7  330  [Resistor_SMD:R_0603_1608Metric]  LCSC C23138  sheet /Iridium/
+    1                       Net-(A2-NETWORK_AVAILABLE)
+    2                       Net-(D2-A)
+R8  330  [Resistor_SMD:R_0603_1608Metric]  LCSC C23138  sheet /Iridium/
+    1                       Net-(A2-SUPPLY_OUT)
+    2                       Net-(D3-A)
+R9  0  [Resistor_SMD:R_0603_1608Metric]  LCSC C21189  sheet /Iridium/
+    1                       Net-(A2-DF_DTR)
+    2                       GND
+R10  0  [Resistor_SMD:R_0603_1608Metric]  LCSC C21189  sheet /Iridium/
+    1                       Net-(A2-DF_RTS)
+    2                       GND
+R31  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Top string and switched 3V3/
+    1                       GND
+    2                       /EN_3V3SW
+R37  10k  [Resistor_SMD:R_0805_2012Metric]  LCSC C17414  sheet /Pyranometer ADC/
+    1                       Net-(U14-ADDR)
+    2                       GND
+R39  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Top string and switched 3V3/
+    1                       GND
+    2                       /TOP_DE
+R42  3.3k  [Resistor_SMD:R_0603_1608Metric]  LCSC C22978  sheet /Iridium/
+    1                       GND
+    2                       /IRI_ONOFF
+R45  2.2k  [Resistor_SMD:R_0603_1608Metric]  LCSC C4190  sheet /Top string and switched 3V3/
+    1                       /TOP_RO_OW
+    2                       +3.3V SW
+R48  1k  [Resistor_SMD:R_0402_1005Metric]  LCSC C11702  sheet /GNSS and antenna/
+    1                       /GNSS and antenna/GPS_TIMEPULSE
+    2                       Net-(D6-A)
+R49  3.3k  [Resistor_SMD:R_0603_1608Metric]  LCSC C22978  sheet /GNSS and antenna/
+    1                       Net-(D5-K)
+    2                       /GNSS and antenna/GPS_V_BCKP
+R50  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /GNSS and antenna/
+    1                       /IRI_ONOFF
+    2                       GND
+R51  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Top string and switched 3V3/
+    1                       +3.3V SW
+    2                       /TOP_nRE
+R52  510  [Resistor_SMD:R_0603_1608Metric]  LCSC C23193  sheet /Controller port/
+    1                       /Controller port/ENABLE_12V
+    2                       /Controller port/A
+R53  510  [Resistor_SMD:R_0603_1608Metric]  LCSC C23193  sheet /Controller port/
+    1                       /Controller port/B
+    2                       GND
+R101  470k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23178  sheet /Regulators/
+    1                       /REG_SLEEP
+    2                       +3.3V
+R102  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Regulators/
+    1                       Net-(U101-PG)
+    2                       +3.3V
+R103  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Regulators/
+    1                       /EN_5V
+    2                       GND
+R104  0  [Resistor_SMD:R_0603_1608Metric]  LCSC C21189  sheet /Regulators/
+    1                       Net-(C109-Pad2)
+    2                       Net-(U102-SW)
+R105  51k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23196  sheet /Regulators/
+    1                       Net-(C110-Pad1)
+    2                       Net-(R105-Pad2)
+R106  1.5k  [Resistor_SMD:R_0603_1608Metric]  LCSC C22843  sheet /Regulators/
+    1                       Net-(R105-Pad2)
+    2                       Net-(U102-FB)
+R107  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Regulators/
+    1                       Net-(U102-FB)
+    2                       GND
+R108  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /Regulators/
+    1                       +5V
+    2                       GND
+R109  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Regulators/
+    1                       /EN_12V
+    2                       GND
+R110  0  [Resistor_SMD:R_0603_1608Metric]  LCSC C21189  sheet /Regulators/
+    1                       Net-(C119-Pad2)
+    2                       Net-(U103-SW)
+R111  120k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25808  sheet /Regulators/
+    1                       +12V
+    2                       Net-(R111-Pad2)
+R112  20k  [Resistor_SMD:R_0603_1608Metric]  LCSC C4184  sheet /Regulators/
+    1                       Net-(R111-Pad2)
+    2                       Net-(U103-FB)
+R113  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Regulators/
+    1                       Net-(U103-FB)
+    2                       GND
+R114  1M  [Resistor_SMD:R_0603_1608Metric]  LCSC C22935  sheet /Power input and monitor/
+    1                       Net-(Q101-G)
+    2                       Net-(D102-K)
+R115  10M  [Resistor_SMD:R_0603_1608Metric]  LCSC C7250  sheet /Power input and monitor/
+    1                       Net-(Q101-G)
+    2                       GND
+R116  1  [Resistor_SMD:R_1206_3216Metric]  LCSC C17928  sheet /Power input and monitor/ DNP not-in-BOM
+    1                       /Power input and monitor/VIN_SW
+    2                       Net-(C125-Pad1)
+R117  20mR  [Resistor_SMD:R_2512_6332Metric]  LCSC C500741  sheet /Power input and monitor/
+    1                       /Power input and monitor/VIN_SW
+    2                       VSYS
+R118  10  [Resistor_SMD:R_0603_1608Metric]  LCSC C22859  sheet /Power input and monitor/
+    1                       /Power input and monitor/VIN_SW
+    2                       Net-(U104-Vin+)
+R119  10  [Resistor_SMD:R_0603_1608Metric]  LCSC C22859  sheet /Power input and monitor/
+    1                       VSYS
+    2                       Net-(U104-Vin-)
+R120  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Power input and monitor/
+    1                       Net-(U104-~{Alert})
+    2                       +3.3V
+R121  470k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23178  sheet /Power input and monitor/
+    1                       /Power input and monitor/MAIN_IN+
+    2                       Net-(Q102-G)
+R122  470k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23178  sheet /Power input and monitor/
+    1                       Net-(Q102-G)
+    2                       Net-(Q103-D)
+R123  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Power input and monitor/
+    1                       Net-(Q102-D)
+    2                       Net-(R123-Pad2)
+R124  1.5k  [Resistor_SMD:R_0603_1608Metric]  LCSC C22843  sheet /Power input and monitor/
+    1                       Net-(R123-Pad2)
+    2                       GND
+R125  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Power input and monitor/
+    1                       Net-(R123-Pad2)
+    2                       /MAIN_SENSE
+R126  4.7k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23162  sheet /Power input and monitor/
+    1                       Net-(Q102-D)
+    2                       /Power input and monitor/INA_VBUS
+R127  470k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23178  sheet /Power input and monitor/
+    1                       /Power input and monitor/BKUP_IN+
+    2                       Net-(Q104-G)
+R128  470k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23178  sheet /Power input and monitor/
+    1                       Net-(Q104-G)
+    2                       Net-(Q105-D)
+R129  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Power input and monitor/
+    1                       Net-(Q104-D)
+    2                       Net-(R129-Pad2)
+R130  1.5k  [Resistor_SMD:R_0603_1608Metric]  LCSC C22843  sheet /Power input and monitor/
+    1                       Net-(R129-Pad2)
+    2                       GND
+R131  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Power input and monitor/
+    1                       Net-(R129-Pad2)
+    2                       /BKUP_SENSE
+R132  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Power input and monitor/
+    1                       /MEAS_EN
+    2                       GND
+R133  10M  [Resistor_SMD:R_0603_1608Metric]  LCSC C7250  sheet /Power input and monitor/
+    1                       /Power input and monitor/MAIN_IN+
+    2                       /MAIN_OK
+R134  4.7M  [Resistor_SMD:R_0603_1608Metric]  LCSC C23163  sheet /Power input and monitor/
+    1                       /MAIN_OK
+    2                       GND
+R135  33k  [Resistor_SMD:R_0603_1608Metric]  LCSC C4216  sheet /Power input and monitor/
+    1                       VBUS
+    2                       /USB_PRESENT
+R136  56k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23206  sheet /Power input and monitor/
+    1                       /USB_PRESENT
+    2                       GND
+R137  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /MCU and USB/
+    1                       /EN
+    2                       +3.3V
+R138  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /MCU and USB/
+    1                       Net-(U107-IO0)
+    2                       +3.3V
+R139  5.1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23186  sheet /MCU and USB/
+    1                       Net-(J103-CC1)
+    2                       GND
+R140  5.1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C23186  sheet /MCU and USB/
+    1                       Net-(J103-CC2)
+    2                       GND
+R141  0  [Resistor_SMD:R_0603_1608Metric]  LCSC C21189  sheet /MCU and USB/
+    1                       Net-(J103-D--PadA7)
+    2                       Net-(U107-USB_D-)
+R142  0  [Resistor_SMD:R_0603_1608Metric]  LCSC C21189  sheet /MCU and USB/
+    1                       Net-(J103-D+-PadA6)
+    2                       Net-(U107-USB_D+)
+R143  1M  [Resistor_SMD:R_0603_1608Metric]  LCSC C22935  sheet /MCU and USB/
+    1                       Net-(JP103-B)
+    2                       /SPARE_RX
+R144  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /IO expander and status LED/
+    1                       Net-(U109-P00)
+    2                       GND
+R145  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /IO expander and status LED/
+    1                       Net-(U109-P00)
+    2                       Net-(D108-A)
+R146  124k  [Resistor_SMD:R_0603_1608Metric]  LCSC C22788  sheet /Watchdog and reset/
+    1                       Net-(U110-DELAY/M_RST)
+    2                       GND
+R147  22k  [Resistor_SMD:R_0603_1608Metric]  LCSC C31850  sheet /Watchdog and reset/ DNP not-in-BOM
+    1                       Net-(U110-DELAY/M_RST)
+    2                       GND
+R148  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /Watchdog and reset/
+    1                       Net-(U110-~{RST})
+    2                       Net-(JP104-A)
+R149  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Watchdog and reset/
+    1                       /WDT_DONE
+    2                       GND
+R150  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /Watchdog and reset/
+    1                       Net-(U110-WAKE)
+    2                       /WDT_WAKE
+R151  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /LoRa/
+    1                       /LORA_EN
+    2                       GND
+R152  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /LoRa/
+    1                       /LORA_NSS
+    2                       /LoRa/+3V3_LORA
+R153  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /LoRa/
+    1                       /LORA_DIO1
+    2                       GND
+R154  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /LoRa/
+    1                       /LORA_RXEN
+    2                       GND
+R155  10  [Resistor_SMD:R_0603_1608Metric]  LCSC C22859  sheet /Air sensors/
+    1                       +3.3V SW
+    2                       Net-(U114-CSB)
+R156  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Maxbotix, LED and buzzer/
+    1                       Net-(J104-Pin_2)
+    2                       /MAXB_RX
+R157  47  [Resistor_SMD:R_1206_3216Metric]  LCSC C17969  sheet /Maxbotix, LED and buzzer/
+    1                       +5V
+    2                       Net-(J105-Pin_1)
+R158  100  [Resistor_SMD:R_0603_1608Metric]  LCSC C22775  sheet /Maxbotix, LED and buzzer/
+    1                       Net-(Q106-G)
+    2                       /BLUE_LED
+R159  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Maxbotix, LED and buzzer/
+    1                       Net-(Q106-G)
+    2                       GND
+R160  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /Maxbotix, LED and buzzer/
+    1                       Net-(JP106-C)
+    2                       Net-(LS101--)
+R161  100  [Resistor_SMD:R_0603_1608Metric]  LCSC C22775  sheet /Maxbotix, LED and buzzer/
+    1                       Net-(Q107-G)
+    2                       /BUZZER
+R162  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /Maxbotix, LED and buzzer/
+    1                       Net-(Q107-G)
+    2                       GND
+R163  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /Iridium/
+    1                       Net-(JP4-B)
+    2                       /IRI_RX
+R164  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Iridium/
+    1                       /IRI_TX
+    2                       GND
+R165  0  [Resistor_SMD:R_0603_1608Metric]  LCSC C21189  sheet /Iridium/
+    1                       Net-(JP109-C)
+    2                       Net-(J106-Pin_4)
+R166  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /Iridium/
+    1                       Net-(J106-Pin_7)
+    2                       /ADDON_STATUS
+R167  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Iridium/
+    1                       /ADDON_STATUS
+    2                       GND
+R168  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Iridium/
+    1                       /ADDON_AUX
+    2                       GND
+R169  100  [Resistor_SMD:R_0603_1608Metric]  LCSC C22775  sheet /Iridium/
+    1                       Net-(JP108-C)
+    2                       Net-(J106-Pin_5)
+R170  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Iridium/
+    1                       /ADDON_EN
+    2                       GND
+R171  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /GNSS and antenna/
+    1                       /GNSS_EN
+    2                       GND
+R172  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /GNSS and antenna/
+    1                       Net-(Q108-S)
+    2                       /GNSS and antenna/+3V3_GNSS
+R173  10k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25804  sheet /GNSS and antenna/
+    1                       Net-(Q109-S)
+    2                       /GNSS and antenna/+3V3_GNSS
+R174  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /GNSS and antenna/
+    1                       /IRI_ONOFF
+    2                       Net-(IC1-CTRL)
+R175  1k  [Resistor_SMD:R_0603_1608Metric]  LCSC C21190  sheet /Controller port/
+    1                       Net-(U3-RO)
+    2                       /CTRL_RX
+R176  100k  [Resistor_SMD:R_0603_1608Metric]  LCSC C25803  sheet /Top string and switched 3V3/
+    1                       /TOP_DI
+    2                       GND
+R177  2.2k  [Resistor_SMD:R_0603_1608Metric]  LCSC C4190  sheet /Top string and switched 3V3/
+    1                       +3.3V SW
+    2                       /I2C_SDA
+R178  2.2k  [Resistor_SMD:R_0603_1608Metric]  LCSC C4190  sheet /Top string and switched 3V3/
+    1                       +3.3V SW
+    2                       /I2C_SCL
+SW101  RESET  [buoy_node:SW_Push_1P1T_XKB_TS-1187A]  LCSC C318884  sheet /MCU and USB/
+    1    1                  /EN
+    2    2                  GND
+SW102  BOOT / USER  [buoy_node:SW_Push_1P1T_XKB_TS-1187A]  LCSC C318884  sheet /MCU and USB/
+    1    1                  Net-(U107-IO0)
+    2    2                  GND
+TP101  EXP_P01  [TestPoint:TestPoint_Pad_D1.5mm]  LCSC -  sheet /IO expander and status LED/ not-in-BOM
+    1    1                  Net-(U109-P01)
+TP102  EXP_P11  [TestPoint:TestPoint_Pad_D1.5mm]  LCSC -  sheet /IO expander and status LED/ not-in-BOM
+    1    1                  Net-(U109-P11)
+TP103  TX GPIO43  [TestPoint:TestPoint_Pad_D1.5mm]  LCSC -  sheet /Test pads/ not-in-BOM
+    1    1                  /SPARE_TX
+TP104  RX GPIO44  [TestPoint:TestPoint_Pad_D1.5mm]  LCSC -  sheet /Test pads/ not-in-BOM
+    1    1                  /SPARE_RX
+U3  MAX3491ESD (Tudi)  [Package_SO:SOIC-14_3.9x8.7mm_P1.27mm]  LCSC C53286104  sheet /Controller port/
+    1    NC                 unconnected-(U3-NC-Pad1)
+    2    RO                 Net-(U3-RO)
+    3    ~{RE}              Net-(U3-~{RE})
+    4    DE                 GND
+    5    DI                 GND
+    6    GND                GND
+    7    GND_1              GND
+    8    NC_1               unconnected-(U3-NC_1-Pad8)
+    9    Y                  unconnected-(U3-Y-Pad9)
+    10   Z                  unconnected-(U3-Z-Pad10)
+    11   B                  /Controller port/B
+    12   A                  /Controller port/A
+    13   VCC                +3.3V
+    14   VCC_1              +3.3V
+U5  NC7WZ14P6X  [Package_TO_SOT_SMD:SOT-363_SC-70-6]  LCSC C50793  sheet /Controller port/
+    1    A1                 /EN_12V
+    2    GND                GND
+    3    A2                 Net-(U3-~{RE})
+    4    Y2                 /Controller port/ENABLE_12V
+    5    VCC                +3.3V
+    6    Y1                 Net-(U3-~{RE})
+U14  ADS1115IDGSR  [Package_SO:VSSOP-10_3x3mm_P0.5mm]  LCSC C37593  sheet /Pyranometer ADC/
+    1    ADDR               Net-(U14-ADDR)
+    2    ALERT/RDY          Net-(U14-ALERT/RDY)
+    3    GND                /Pyranometer ADC/AGND
+    4    AIN0               Net-(U14-AIN0)
+    5    AIN1               Net-(U14-AIN1)
+    6    AIN2               Net-(U14-AIN2)
+    7    AIN3               Net-(U14-AIN3)
+    8    VDD                /Pyranometer ADC/AVDD
+    9    SDA                /I2C_SDA
+    10   SCL                /I2C_SCL
+U15  SP3485EN-L/TR  [Package_SO:SOIC-8_3.9x4.9mm_P1.27mm]  LCSC C8963  sheet /Top string and switched 3V3/
+    1    RO                 /TOP_RO_OW
+    2    ~{RE}              /TOP_nRE
+    3    DE                 /TOP_DE
+    4    DI                 /TOP_DI
+    5    GND                GND
+    6    A                  /Top string and switched 3V3/TOP_STRING_A
+    7    B                  /Top string and switched 3V3/TOP_STRING_B
+    8    VCC                +3.3V SW
+U16  TPS22917DBVR  [Package_TO_SOT_SMD:SOT-23-6]  LCSC C2681320  sheet /Top string and switched 3V3/
+    1    VIN                +3.3V
+    2    GND                GND
+    3    ON                 /EN_3V3SW
+    4    CT                 Net-(U16-CT)
+    5    QOD                +3.3V SW
+    6    VOUT               +3.3V SW
+U17  MAX-M10S-00B  [RF_GPS:ublox_MAX]  LCSC C4153167  sheet /GNSS and antenna/
+    1    GND                GND
+    2    TXD                unconnected-(U17-TXD-Pad2)
+    3    RXD                unconnected-(U17-RXD-Pad3)
+    4    TIMEPULSE          /GNSS and antenna/GPS_TIMEPULSE
+    5    EXTINT             unconnected-(U17-EXTINT-Pad5)
+    6    V_BCKP             /GNSS and antenna/GPS_V_BCKP
+    7    V_IO               /GNSS and antenna/+3V3_GNSS
+    8    VCC                /GNSS and antenna/+3V3_GNSS
+    9    ~{RESET}           unconnected-(U17-~{RESET}-Pad9)
+    10   GND                GND
+    11   RF_IN              /GNSS and antenna/RF_OUT_2
+    12   GND                GND
+    13   LNA_EN             unconnected-(U17-LNA_EN-Pad13)
+    14   VCC_RF             unconnected-(U17-VCC_RF-Pad14)
+    15   VIO_SEL            unconnected-(U17-VIO_SEL-Pad15)
+    16   SDA                Net-(Q108-S)
+    17   SCL                Net-(Q109-S)
+    18   ~{SAFEBOOT}        unconnected-(U17-~{SAFEBOOT}-Pad18)
+U101  TPS62177DQCR  [Package_SON:WSON-10-1EP_2x3mm_P0.5mm_EP0.84x2.4mm]  LCSC C91241  sheet /Regulators/
+    1    PGND               GND
+    2    VIN                VSYS
+    3    EN                 VSYS
+    4    NC                 GND
+    5    FB                 GND
+    6    AGND               GND
+    7    PG                 Net-(U101-PG)
+    8    ~{SLEEP}           /REG_SLEEP
+    9    SW                 Net-(U101-SW)
+    10   VOS                +3.3V
+    11   PAD                GND
+U102  TPS62933FDRLR  [Package_TO_SOT_SMD:SOT-583-8]  LCSC C5219272  sheet /Regulators/
+    1    RT                 unconnected-(U102-RT-Pad1)
+    2    EN                 /EN_5V
+    3    VIN                VSYS
+    4    GND                GND
+    5    SW                 Net-(U102-SW)
+    6    BST                Net-(U102-BST)
+    7    SS                 Net-(U102-SS)
+    8    FB                 Net-(U102-FB)
+U103  TPS62933DRLR  [Package_TO_SOT_SMD:SOT-583-8]  LCSC C3200405  sheet /Regulators/
+    1    RT                 unconnected-(U103-RT-Pad1)
+    2    EN                 /EN_12V
+    3    VIN                VSYS
+    4    GND                GND
+    5    SW                 Net-(U103-SW)
+    6    BST                Net-(U103-BST)
+    7    SS                 Net-(U103-SS)
+    8    FB                 Net-(U103-FB)
+U104  INA226AIDGSR  [Package_SO:VSSOP-10_3x3mm_P0.5mm]  LCSC C49851  sheet /Power input and monitor/
+    1    A1                 GND
+    2    A0                 GND
+    3    ~{Alert}           Net-(U104-~{Alert})
+    4    SDA                /I2C_SDA
+    5    SCL                /I2C_SCL
+    6    VS                 +3.3V
+    7    GND                GND
+    8    Vbus               /Power input and monitor/INA_VBUS
+    9    Vin-               Net-(U104-Vin-)
+    10   Vin+               Net-(U104-Vin+)
+U105  AP2112K-3.3TRG1  [Package_TO_SOT_SMD:SOT-23-5]  LCSC C51118  sheet /Power input and monitor/
+    1    VIN                Net-(D107-K)
+    2    GND                GND
+    3    EN                 Net-(D107-K)
+    4    NC                 unconnected-(U105-NC-Pad4)
+    5    VOUT               Net-(U105-VOUT)
+U106  TPS22917DBVR  [Package_TO_SOT_SMD:SOT-23-6]  LCSC C2681320  sheet /Power input and monitor/
+    1    VIN                Net-(U105-VOUT)
+    2    GND                GND
+    3    ON                 /USB_PRESENT
+    4    CT                 unconnected-(U106-CT-Pad4)
+    5    QOD                unconnected-(U106-QOD-Pad5)
+    6    VOUT               +3.3V
+U107  ESP32-S3-WROOM-1-N8  [buoy_node:ESP32-S3-WROOM-1]  LCSC C2913198  sheet /MCU and USB/
+    1    GND                GND
+    2    3V3                +3.3V
+    3    EN                 /EN
+    4    IO4                /CTRL_RX
+    5    IO5                /TOP_RO_OW
+    6    IO6                /ADDON_STATUS
+    7    IO7                /TOP_DE
+    8    IO15               /BLUE_LED
+    9    IO16               /WDT_WAKE
+    10   IO17               /MAIN_OK
+    11   IO18               /MAXB_RX
+    12   IO8                /EN_12V
+    13   USB_D-             Net-(U107-USB_D-)
+    14   USB_D+             Net-(U107-USB_D+)
+    15   IO3                /WDT_DONE
+    16   IO46               /EN_3V3SW
+    17   IO9                /SPARE2_RX
+    18   IO10               /LORA_NSS
+    19   IO11               /LORA_MOSI
+    20   IO12               /LORA_SCK
+    21   IO13               /LORA_MISO
+    22   IO14               /LORA_DIO1
+    23   IO21               /REG_SLEEP
+    24   IO47               /TOP_DI
+    25   IO48               /ADDON_EN
+    26   IO45               /BUZZER
+    27   IO0                Net-(U107-IO0)
+    28   IO35               /I2C_SDA
+    29   IO36               /I2C_SCL
+    30   IO37               /LORA_BUSY
+    31   IO38               /EN_5V
+    32   IO39               /IRI_ONOFF
+    33   IO40               /SPARE2_TX
+    34   IO41               /IRI_TX
+    35   IO42               /IRI_RX
+    36   RXD0               /SPARE_RX
+    37   TXD0               /SPARE_TX
+    38   IO2                /BKUP_SENSE
+    39   IO1                /MAIN_SENSE
+    40   GND                GND
+    41   GND                GND
+U108  USBLC6-2SC6  [Package_TO_SOT_SMD:SOT-23-6]  LCSC C7519  sheet /MCU and USB/
+    1    I/O1               Net-(J103-D--PadA7)
+    2    GND                GND
+    3    I/O2               Net-(J103-D+-PadA6)
+    4    I/O2               Net-(J103-D+-PadA6)
+    5    VBUS               VBUS
+    6    I/O1               Net-(J103-D--PadA7)
+U109  TCA9539PWR  [Package_SO:TSSOP-24_4.4x7.8mm_P0.65mm]  LCSC C131972  sheet /IO expander and status LED/
+    1    ~{INT}             unconnected-(U109-~{INT}-Pad1)
+    2    A1                 GND
+    3    ~{RESET}           /EN
+    4    P00                Net-(U109-P00)
+    5    P01                Net-(U109-P01)
+    6    P02                /LORA_EN
+    7    P03                /LORA_RXEN
+    8    P04                /LORA_NRST
+    9    P05                /GNSS_EN
+    10   P06                /MEAS_EN
+    11   P07                /TOP_nRE
+    12   GND                GND
+    13   P10                /ADDON_AUX
+    14   P11                Net-(U109-P11)
+    15   P12                unconnected-(U109-P12-Pad15)
+    16   P13                unconnected-(U109-P13-Pad16)
+    17   P14                unconnected-(U109-P14-Pad17)
+    18   P15                unconnected-(U109-P15-Pad18)
+    19   P16                unconnected-(U109-P16-Pad19)
+    20   P17                unconnected-(U109-P17-Pad20)
+    21   A0                 GND
+    22   SCL                /I2C_SCL
+    23   SDA                /I2C_SDA
+    24   VCC                +3.3V
+U110  TPL5010DDCR  [Package_TO_SOT_SMD:TSOT-23-6]  LCSC C473912  sheet /Watchdog and reset/
+    1    VDD                +3.3V
+    2    GND                GND
+    3    DELAY/M_RST        Net-(U110-DELAY/M_RST)
+    4    DONE               /WDT_DONE
+    5    WAKE               Net-(U110-WAKE)
+    6    ~{RST}             Net-(U110-~{RST})
+U111  TPS22917DBVR  [Package_TO_SOT_SMD:SOT-23-6]  LCSC C2681320  sheet /LoRa/
+    1    VIN                +3.3V
+    2    GND                GND
+    3    ON                 /LORA_EN
+    4    CT                 Net-(U111-CT)
+    5    QOD                /LoRa/+3V3_LORA
+    6    VOUT               /LoRa/+3V3_LORA
+U112  E22-900M22S  [easyeda:WIRELM-SMD_E22-900M22S]  LCSC C411293  sheet /LoRa/
+    1    GND                GND
+    2    GND                GND
+    3    GND                GND
+    4    GND                GND
+    5    GND                GND
+    6    RXEN               /LORA_RXEN
+    7    TXEN               Net-(U112-DIO2)
+    8    DIO2               Net-(U112-DIO2)
+    9    VCC                /LoRa/+3V3_LORA
+    10   GND                GND
+    11   GND                GND
+    12   GND                GND
+    13   DIO1               /LORA_DIO1
+    14   BUSY               /LORA_BUSY
+    15   NRST               /LORA_NRST
+    16   MISO               /LORA_MISO
+    17   MOSI               /LORA_MOSI
+    18   SCK                /LORA_SCK
+    19   NSS                /LORA_NSS
+    20   GND                GND
+    21   ANT                unconnected-(U112-ANT-Pad21)
+    22   GND                GND
+U113  SHT40-AD1B-R2  [Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad]  LCSC C2909890  sheet /Air sensors/
+    1    SDA                /I2C_SDA
+    2    SCL                /I2C_SCL
+    3    VDD                +3.3V SW
+    4    VSS                GND
+U114  BMP581  [easyeda:LGA-10_L2.0-W2.0-P0.50-TL_BMP581]  LCSC C5362283  sheet /Air sensors/
+    1    VDDIO              Net-(U114-CSB)
+    2    SCK                /I2C_SCL
+    3    VSS                GND
+    4    SDI                /I2C_SDA
+    5    SDO                GND
+    6    CSB                Net-(U114-CSB)
+    7    INT                GND
+    8    VSS                GND
+    9    VSS                GND
+    10   VDD                Net-(U114-CSB)
+U115  TPS22917DBVR  [Package_TO_SOT_SMD:SOT-23-6]  LCSC C2681320  sheet /GNSS and antenna/
+    1    VIN                +3.3V SW
+    2    GND                GND
+    3    ON                 /GNSS_EN
+    4    CT                 unconnected-(U115-CT-Pad4)
+    5    QOD                /GNSS and antenna/+3V3_GNSS
+    6    VOUT               /GNSS and antenna/+3V3_GNSS

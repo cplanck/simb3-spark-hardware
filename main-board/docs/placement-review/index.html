@@ -1,0 +1,141 @@
+<title>SIMB3 V6.0 Placement</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* layout: one reading column; each render is a full-width plate with a caption of what to check */
+:root{--bg:#f3f5f8;--panel:#ffffff;--fg:#16202b;--muted:#5b6876;--line:#d5dbe3;--accent:#2742c8;--warn:#a85a00;
+  --display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--panel:#182029;--fg:#e6ebf1;--muted:#97a4b2;--line:#2b3642;--accent:#8ea2ff;--warn:#f0b35a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151b;--panel:#182029;--fg:#e6ebf1;--muted:#97a4b2;--line:#2b3642;--accent:#8ea2ff;--warn:#f0b35a;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-size:1.9rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:0}
+p{margin:0;max-width:68ch}
+.sub{color:var(--muted)}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.dim{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.dim b{display:block;font-family:var(--mono);font-size:1.25rem;font-weight:500;font-variant-numeric:tabular-nums}
+.dim span{color:var(--muted);font-size:.85rem}
+.dim.now{border-color:var(--accent)}
+section{display:flex;flex-direction:column;gap:12px}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+figure img{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:var(--panel)}
+figcaption{color:var(--muted);font-size:.92rem;max-width:72ch}
+figcaption strong{color:var(--fg);font-weight:600}
+ol,ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:70ch}
+.flag{color:var(--warn);font-weight:600}
+.stamp{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+</style>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span class="stamp">FULLY ROUTED · READY FOR YOUR PREVIEW CHECK · 2026-11-17 · REV K</span>
+    <h1>SIMB3 main board V6.0 in the head</h1>
+    <p class="sub">Same outline as Rev D with every corner rounded (1.5 mm outside, 1 mm inside). New since Rev D: parts grouped into zones by function with clear space around everything you touch, a first silkscreen, and footprints and 3D models downloaded from EasyEDA in place of the hand-drawn ones.</p>
+  </header>
+
+  <div class="dims">
+    <div class="dim now"><b>3.83 × 3.19 in</b><span>Main body (97.2 × 81 mm)</span></div>
+    <div class="dim"><b>0.88 × 0.63 in</b><span>Sensor tongue; 4.70 in overall length</span></div>
+    <div class="dim"><b>No switch window</b><span>Board sits above the panel switch</span></div>
+    <div class="dim"><b>116 top / 124 back</b><span>Parts per side, 240 total, no collisions</span></div>
+  </div>
+
+  <section>
+    <h2>New in Rev I</h2>
+    <ul>
+      <li><strong>Your placement:</strong> the front terminal blocks moved in from the front edge with small parts in front of them, more room around the SMA, the coin-cell holder turned. 58 of the parts you moved are pinned exactly where you put them.</li>
+      <li><strong>Re-fitted:</strong> seven small hand-placed parts overlapped a neighbour or sat over the board edge (C124, C130, C148, D6, Q108, R172, TP123), so they were moved to the nearest clear spot.</li>
+      <li><strong>Switch terminal:</strong> turned to face the same way as the other two.</li>
+      <li><strong>Front terminals:</strong> the names MAXBOTIX, LED and SWITCH now sit in one column behind the blocks, reading the same way. The tall 470 µF capacitor is moved away so nothing tall stands between those terminals and the front edge.</li>
+      <li><strong>Air sensors:</strong> the humidity and pressure sensors now sit in line on the tongue's centreline.</li>
+    </ul>
+    <h2>From Rev H</h2>
+    <ul>
+      <li><strong>Switch window removed:</strong> the board is raised to sit above the panel switch, so the opening is filled in. That adds about 540 mm² (0.84 in²) and joins the two front arms; 20 more parts now sit on top. The wire cut-out by the terminals is unchanged.</li>
+      <li><strong>Modem socket:</strong> now the 3.00 mm Samtec part that JLCPCB stocks; the modem standoffs must be shortened to match.</li>
+    </ul>
+    <h2>From Rev G</h2>
+    <ul>
+      <li><strong>USB-C and buttons swapped:</strong> the USB-C is now beside H4, away from the tall terminal blocks; RESET and BOOT sit between it and the front row.</li>
+      <li><strong>Switch terminal turned 180°:</strong> it opens toward the switch window.</li>
+      <li><strong>Blue LED driver:</strong> fed from 5 V through a 47 Ω resistor and switched by a transistor from an ESP32 pin, so the pair can be faded. Terminal is now LED+ / LED−.</li>
+      <li><strong>Piezo buzzer:</strong> Murata 12 mm sounder, rated −40 °C, on the underside of the tongue, outside the housing and facing down, to sit under your printed hood.</li>
+      <li><strong>For routing:</strong> a clear band around the ESP32, power-input parts split between the battery terminals and the switch terminal, port expander moved to the back.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Routed board</h2>
+    <p><strong>Every net is routed, including the three antenna traces,</strong> and the board passes the JLCPCB four-layer rule check with no errors, nothing unconnected and no schematic mismatches. Ground and 3.3 V are on the two inner layers.</p>
+    <figure><img src="renders/routed-copper.png" alt="Copper on both outer layers of the routed board"><figcaption><strong>Copper.</strong> Red is the top layer, blue is the back. 808 vias, 6.3 m of track. Signal tracks are 0.15 mm; the 5 V line to the modem is 0.5 mm for all but 2.5 mm of its length; antenna traces are 0.35 mm for 50 Ω.</figcaption></figure>
+    <figure><img src="renders/routed-top.png" alt="Routed board, top"><figcaption><strong>Top.</strong> Front terminals MAXBOTIX, LED and SWITCH in a row; Qwiic connector on the front edge; USB-C, RESET and BOOT in the upper front corner.</figcaption></figure>
+    <figure><img src="renders/routed-iso.png" alt="Routed board, angled view from the front"><figcaption><strong>From the front.</strong></figcaption></figure>
+    <figure><img src="renders/routed-bottom.png" alt="Routed board, back"><figcaption><strong>Back.</strong> Buzzer under the tongue; coin-cell holder; two spare expander pads and the console serial pads.</figcaption></figure>
+    <h2>Since the last version</h2>
+    <ul>
+      <li><strong>From the design review:</strong> logic-level transistors on the LED and buzzer, and a slow-start capacitor on each of the two power switches (inrush on the sensor rail drops from about 0.9 A to about 39 mA, calculated).</li>
+      <li><strong>Regulators regrouped:</strong> each of the three switching regulators now sits tight with its inductor, input capacitors and feedback parts. Before this the 12 V chip was 23 mm from its inductor.</li>
+      <li><strong>Antenna traces:</strong> SMA to switch 9.1 mm, switch to U.FL 4.8 mm, switch to GNSS 22.6 mm. The antenna switch and the GNSS receiver are each turned 180° so the traces do not cross.</li>
+    </ul>
+    <h2>Before you pay</h2>
+    <ol>
+      <li>Confirm the order page uses the standard 1.6 mm four-layer stack-up (7628 prepreg). The antenna trace width assumes it.</li>
+      <li>Check the placement preview, especially the coin-cell holder's opening direction and the parts that are new or turned since your last check.</li>
+      <li>Order 5.5 mm modem standoffs separately, after confirming that height on Samtec's drawing.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>How the top is organised</h2>
+    <ul>
+      <li><strong>Bench corner (upper front):</strong> RESET, BOOT, the vertical USB-C and the status LED together, each with 3 mm of clear space.</li>
+      <li><strong>Front row:</strong> Maxbotix, blue LED and power-switch terminals, each with its name above it and pin names behind it.</li>
+      <li><strong>Lower front arm:</strong> power input: the three input diodes, the reserve switch and the bypass jumpers, next to the switch terminal.</li>
+      <li><strong>Centre, toward H3:</strong> the three regulators with their inductors (the two parts marked "SMD" are the 10 µH inductors L102 and L103) and the bulk capacitor.</li>
+      <li><strong>Around the wire cut-out:</strong> top string and pyranometer on the tube side; controller, main battery and backup battery on the other, with pin names beside each.</li>
+      <li><strong>Beside the modem:</strong> the unpopulated add-on header moved to the tube-end strip, where its eight pin names fit.</li>
+      <li><strong>Tube-end corner:</strong> SMA, U.FL, GNSS receiver. The port expander sits between the GNSS receiver and the LoRa module.</li>
+    </ul>
+    <p class="sub">The top is fuller than it looks. The modem, the modules, the terminals and the clear space reserved around the SMA, the antenna, the labels and the things you touch take about 85% of it, so most small resistors and capacitors are on the back, under the block they belong to.</p>
+  </section>
+
+  <section>
+    <h2>Top</h2>
+    <figure><img src="renders/top.png" alt="Straight-down view of the top"><figcaption><strong>Top, straight down.</strong> Tube end on the left, front on the right.</figcaption></figure>
+    <figure><img src="renders/iso-top-rear.png" alt="Angled view of the top from the front"><figcaption><strong>Top, seen from the front.</strong> The USB-C now sits at its real height.</figcaption></figure>
+    <figure><img src="renders/iso-top.png" alt="Angled view of the top from the tube end"><figcaption><strong>Top, seen from the tube end.</strong></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Back</h2>
+    <figure><img src="renders/bottom.png" alt="Straight-down view of the back"><figcaption><strong>Back, straight down</strong> (board flipped, so the tongue is on the right). Test pads carry their signal names. The coin-cell holder is turned 180° from Rev D. Board title is here because the top has no clear strip long enough.</figcaption></figure>
+    <figure><img src="renders/iso-bottom.png" alt="Angled view of the back"><figcaption><strong>Back, angled.</strong></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>Edge view</h2>
+    <figure><img src="renders/side-front.png" alt="Side view"><figcaption><strong>Long edge.</strong></figcaption></figure>
+  </section>
+
+  <section>
+    <h2>What I need from you</h2>
+    <ol>
+      <li>Is the grouping right, and is there enough room around the buttons, USB-C and jumpers?</li>
+      <li>Is the coin-cell holder now the right way round for sliding the cell in?</li>
+      <li>Is the add-on header acceptable beside the modem, or does the add-on board need it somewhere specific?</li>
+      <li>Label wording: change any name or pin label you like. They come from one table.</li>
+      <li>Still open from Rev D: clearance to the round opening, SMA position against the cap, and real measurements for the switch body, the tongue slot and where the wires come up.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Known rough edges</h2>
+    <ul>
+      <li>Silkscreen is a first pass. A few jumper labels sit further from their jumper than they should (the add-on jumpers between the modem and the ESP32), one of them (ADD-ON TX) found no room, and 41 small-part reference numbers are left off where there was no clear spot.</li>
+      <li>The SMA has no downloadable 3D model, so it keeps the KiCad one. The inductor models are generic blocks marked "SMD".</li>
+      <li>Regulator input capacitors that landed on the back need to come up beside their regulator before routing. Decoupling, regulator loops and antenna traces still get hand attention.</li>
+      <li>Downloaded footprints are checked against the schematic pin numbers, not yet against physical parts.</li>
+    </ul>
+  </section>
+</div>

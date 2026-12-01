@@ -1,0 +1,84 @@
+<title>SIMB3 V6.0 Schematic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* layout: summary and decisions first, then one schematic sheet per plate, each scrollable sideways on a phone */
+:root{--bg:#f3f5f8;--panel:#ffffff;--fg:#16202b;--muted:#5b6876;--line:#d5dbe3;--accent:#2742c8;--warn:#a85a00;--plate:#f7f5ee;
+  --display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10151b;--panel:#182029;--fg:#e6ebf1;--muted:#97a4b2;--line:#2b3642;--accent:#8ea2ff;--warn:#f0b35a;--plate:#f7f5ee;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10151b;--panel:#182029;--fg:#e6ebf1;--muted:#97a4b2;--line:#2b3642;--accent:#8ea2ff;--warn:#f0b35a;--plate:#f7f5ee;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:1100px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
+h1{font-family:var(--display);font-size:1.9rem;font-weight:600;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.2rem;font-weight:600;margin:0}
+h3{font-family:var(--display);font-size:1.05rem;font-weight:600;margin:0;display:flex;gap:10px;align-items:baseline}
+h3 .n{font-family:var(--mono);font-size:.8rem;color:var(--muted);font-weight:400}
+p{margin:0;max-width:68ch} .sub{color:var(--muted)}
+.stamp{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
+.dims{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.dim{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;min-width:0}
+.dim b{display:block;font-family:var(--mono);font-size:1.2rem;font-weight:500;font-variant-numeric:tabular-nums}
+.dim span{color:var(--muted);font-size:.85rem}
+section{display:flex;flex-direction:column;gap:12px}
+ol,ul{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+.flag{color:var(--warn);font-weight:600}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.9rem} .toc a{color:var(--accent);text-decoration:none} .toc a:hover,.toc a:focus-visible{text-decoration:underline}
+figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:6px;background:var(--plate)}
+.scroll img{display:block;width:100%;min-width:760px;height:auto;max-width:none}
+figcaption{color:var(--muted);font-size:.92rem;max-width:72ch}
+</style>
+<div class="wrap">
+  <header style="display:flex;flex-direction:column;gap:8px">
+    <span class="stamp">SCHEMATIC FOR APPROVAL · NO LAYOUT YET · 2026-11-17 · REV A</span>
+    <h1>SIMB3 main board V6.0</h1>
+    <p class="sub">ESP32-S3 main board for the buoy head. Electrical rule check passes with no electrical errors or warnings. Nothing here has been built or bench-tested.</p>
+  </header>
+  <div class="dims">
+    <div class="dim"><b>252</b><span>components on 14 sheets</span></div>
+    <div class="dim"><b>about $55</b><span>parts per board at JLCPCB, excluding modem, antennas, batteries</span></div>
+    <div class="dim"><b>about 15 µA</b><span>estimated sleep current at the pack, from datasheets (V5.1: about 1 mA)</span></div>
+    <div class="dim"><b>1 part</b><span>to pre-order: the Samtec modem socket</span></div>
+  </div>
+  <section>
+    <h2>What is new since V5.1</h2>
+    <ul>
+      <li>ESP32-S3 module in place of the SAMD21, with Wi-Fi and Bluetooth for the lab.</li>
+      <li>Three low-cost regulators in place of the two modules and the 12 V linear regulator.</li>
+      <li>9 V lithium backup, held in reserve by a switch, and a line that wakes the board the moment the main pack is lost.</li>
+      <li>LoRa radio covering 868 and 915 MHz.</li>
+      <li>Temperature, humidity and pressure sensors on the board.</li>
+      <li>Nanopower watchdog, 16-pin port expander, and an unpopulated 8-pin connector for a cellular or Iridium 9704 add-on.</li>
+      <li>Removed: NeoPixel, flash chip, Maxbotix level shifter, ROM-search button, external air-temperature connector, pin headers.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>What to check</h2>
+    <ol>
+      <li>Does the block list match what you expect to wire in at the head: Maxbotix, blue LED, top string, pyranometers, controller port, main and backup batteries?</li>
+      <li><span class="flag">Firmware rule:</span> the port expander is only reachable while the switched 3.3 V rail is on. That covers the status LED, LoRa power, GPS power and the battery measurement.</li>
+      <li><span class="flag">Firmware rule:</span> the switched 3.3 V rail must be on before the Iridium on/off line goes high, because the antenna switch now sits on that rail to save sleep current.</li>
+      <li>The backup takes over when the main pack falls to roughly 7.6 to 9.4 V, depending on the cell and the transistor. Is that low enough?</li>
+      <li>Footprints still to be checked against manufacturer drawings: LoRa module, barometer, screw terminals, SMA.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Sheets</h2>
+    <nav class="toc"><a href="#p1">Overview</a> <a href="#p2">Regulators</a> <a href="#p3">Power input and monitor</a> <a href="#p4">MCU and USB</a> <a href="#p5">Port expander and status LED</a> <a href="#p6">Watchdog</a> <a href="#p7">LoRa</a> <a href="#p8">Air sensors</a> <a href="#p9">Maxbotix and blue LED</a> <a href="#p10">Test pads</a> <a href="#p11">Iridium</a> <a href="#p12">GNSS and antenna</a> <a href="#p13">Controller port</a> <a href="#p14">Pyranometer ADC</a> <a href="#p15">Top string and switched 3.3 V</a></nav>
+  </section>
+    <figure id="p1"><h3><span class="n">01</span>Overview</h3><div class="scroll"><img src="pages/page-01.png" alt="Schematic sheet: Overview"></div><figcaption>How the sheets connect.</figcaption></figure>
+    <figure id="p2"><h3><span class="n">02</span>Regulators</h3><div class="scroll"><img src="pages/page-02.png" alt="Schematic sheet: Regulators"></div><figcaption>3.3 V always on, 5 V for the modem, 12 V for the controller port. Both switched rails are off unless the ESP32 turns them on.</figcaption></figure>
+    <figure id="p3"><h3><span class="n">03</span>Power input and monitor</h3><div class="scroll"><img src="pages/page-03.png" alt="Schematic sheet: Power input and monitor"></div><figcaption>Main and 9 V backup inputs, the backup reserve switch, power monitor, battery voltage taps, the wake-on-main-loss line and USB bench power.</figcaption></figure>
+    <figure id="p4"><h3><span class="n">04</span>MCU and USB</h3><div class="scroll"><img src="pages/page-04.png" alt="Schematic sheet: MCU and USB"></div><figcaption>ESP32-S3 module, reset and boot buttons, USB-C with protection.</figcaption></figure>
+    <figure id="p5"><h3><span class="n">05</span>Port expander and status LED</h3><div class="scroll"><img src="pages/page-05.png" alt="Schematic sheet: Port expander and status LED"></div><figcaption>Sixteen extra on/off pins. Eight are used, eight go to spare pads.</figcaption></figure>
+    <figure id="p6"><h3><span class="n">06</span>Watchdog</h3><div class="scroll"><img src="pages/page-06.png" alt="Schematic sheet: Watchdog"></div><figcaption>Nanopower timer that resets the board if the firmware stops responding for about an hour.</figcaption></figure>
+    <figure id="p7"><h3><span class="n">07</span>LoRa</h3><div class="scroll"><img src="pages/page-07.png" alt="Schematic sheet: LoRa"></div><figcaption>SX1262 module for 868 and 915 MHz behind its own power switch.</figcaption></figure>
+    <figure id="p8"><h3><span class="n">08</span>Air sensors</h3><div class="scroll"><img src="pages/page-08.png" alt="Schematic sheet: Air sensors"></div><figcaption>Temperature and humidity sensor and barometer, for the tongue in outside air.</figcaption></figure>
+    <figure id="p9"><h3><span class="n">09</span>Maxbotix and blue LED</h3><div class="scroll"><img src="pages/page-09.png" alt="Schematic sheet: Maxbotix and blue LED"></div><figcaption>Sensor on 5 V by default; its 5 V serial output is brought down safely for the ESP32.</figcaption></figure>
+    <figure id="p10"><h3><span class="n">10</span>Test pads</h3><div class="scroll"><img src="pages/page-10.png" alt="Schematic sheet: Test pads"></div><figcaption>Spare serial ports, I2C, rails and spare pins.</figcaption></figure>
+    <figure id="p11"><h3><span class="n">11</span>Iridium</h3><div class="scroll"><img src="pages/page-11.png" alt="Schematic sheet: Iridium"></div><figcaption>9603N on its socket, plus the unpopulated 8-pin add-on connector for a cellular or 9704 board.</figcaption></figure>
+    <figure id="p12"><h3><span class="n">12</span>GNSS and antenna</h3><div class="scroll"><img src="pages/page-12.png" alt="Schematic sheet: GNSS and antenna"></div><figcaption>u-blox GPS, coin cell, antenna switch, SMA and U.FL, carried over from V5.1.</figcaption></figure>
+    <figure id="p13"><h3><span class="n">13</span>Controller port</h3><div class="scroll"><img src="pages/page-13.png" alt="Schematic sheet: Controller port"></div><figcaption>4-pin Molex with switched 12 V and the RS-485 receiver, carried over.</figcaption></figure>
+    <figure id="p14"><h3><span class="n">14</span>Pyranometer ADC</h3><div class="scroll"><img src="pages/page-14.png" alt="Schematic sheet: Pyranometer ADC"></div><figcaption>Carried over from V5.1.</figcaption></figure>
+    <figure id="p15"><h3><span class="n">15</span>Top string and switched 3.3 V</h3><div class="scroll"><img src="pages/page-15.png" alt="Schematic sheet: Top string and switched 3.3 V"></div><figcaption>Top temperature string port with one-wire and RS-485 options, and the switched sensor rail.</figcaption></figure>
+</div>

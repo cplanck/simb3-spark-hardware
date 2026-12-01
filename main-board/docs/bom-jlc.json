@@ -1,0 +1,698 @@
+{
+ "C11702": {
+  "model": "0402WGF1001TCE",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0402",
+  "stock": 30460682,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 1k\u03a9 50V 62.5mW Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0402 Chip Resistor - Surface Mount ROHS"
+ },
+ "C12891": {
+  "model": "CL31A226KAHNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "pkg": "1206",
+  "stock": 2635064,
+  "type": "Basic",
+  "desc": "22uF 25V X5R \u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C129019": {
+  "model": "TYPE-C-31-M-06",
+  "brand": "Korean Hroparts Elec",
+  "pkg": "SMD",
+  "stock": 928,
+  "type": "Extended",
+  "desc": "-25\u2103~+85\u2103 1 10000 times 24P 5A 5V 8.5mm Female Surface Mount,Vertical Type-C SMD USB Connectors ROHS"
+ },
+ "C131972": {
+  "model": "TCA9539PWR",
+  "brand": "Texas Instruments",
+  "pkg": "TSSOP-24",
+  "stock": 4527,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 1.5uA 1.65V~5.5V 10mA 16 25mA 4 4.1V 400kHz 400mV I2C\u3001SMBus Interrupt Output Push-Pull Reset function\u3001Cascading and address extension\u3001Built-in LED driver TSSOP-24 I/O Expanders ROHS"
+ },
+ "C13585": {
+  "model": "CL31A106KBHNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "pkg": "1206",
+  "stock": 4312054,
+  "type": "Basic",
+  "desc": "10uF 50V X5R \u00b110% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C14663": {
+  "model": "CC0603KRX7R9BB104",
+  "brand": "YAGEO",
+  "pkg": "0603",
+  "stock": 32269301,
+  "type": "Basic",
+  "desc": "100nF 50V X7R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C148209": {
+  "model": "SMAJ20A",
+  "brand": "Littelfuse",
+  "pkg": "DO-214AC(SMA)",
+  "stock": 1854,
+  "type": "Extended",
+  "desc": "-65\u2103~+150\u2103 12.3A@10/1000us 1uA 20V 24.5V 32.4V 400W@10/1000us IEC 61000-4-2 TVS Unidirectional DO-214AC(SMA) ESD and Surge Protection (TVS/ESD) ROHS"
+ },
+ "C15008": {
+  "model": "CL31A107MQHNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "pkg": "1206",
+  "stock": 2286442,
+  "type": "Basic",
+  "desc": "100uF 6.3V X5R \u00b120% 1206 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C15127": {
+  "model": "AO3401A",
+  "brand": "Alpha & Omega Semicon",
+  "pkg": "SOT-23",
+  "stock": 1422167,
+  "type": "Basic",
+  "desc": "1 P-Channel 14nC@10V 30V 47m\u03a9@10V\u300160m\u03a9@4.5V\u300185m\u03a9@2.5V 4A 55pF 645pF 80pF 900mV SOT-23 MOSFETs ROHS"
+ },
+ "C15155": {
+  "model": "AO3407A",
+  "brand": "Alpha & Omega Semicon",
+  "pkg": "SOT-23",
+  "stock": 17213,
+  "type": "Extended",
+  "desc": "1 P-Channel 16nC@10V 2.5V 30V 4.3A 48m\u03a9@10V 830pF 92pF SOT-23 MOSFETs ROHS"
+ },
+ "C1523": {
+  "model": "0402B102K500NT",
+  "brand": "FH (Guangdong Fenghua Advanced Tech)",
+  "pkg": "0402",
+  "stock": 4224444,
+  "type": "Basic",
+  "desc": "1nF 50V X7R \u00b110% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C15849": {
+  "model": "CL10A105KB8NNNC",
+  "brand": "Samsung Electro-Mechanics",
+  "pkg": "0603",
+  "stock": 12578425,
+  "type": "Basic",
+  "desc": "1uF 50V X5R \u00b110% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C15850": {
+  "model": "CL21A106KAYNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "pkg": "0805",
+  "stock": 8957724,
+  "type": "Basic",
+  "desc": "10uF 25V X5R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C160404": {
+  "model": "SM04B-SRSS-TB(LF)(SN)",
+  "brand": "JST",
+  "pkg": "SMD,P=1mm,Surface Mount\uff0cRight Angle",
+  "stock": 13713,
+  "type": "Extended",
+  "desc": "-25\u2103~+85\u2103 1 1A 1mm 1x4P 2.9mm 4 4.32mm 4P 50V 6mm Auxiliary Solder Pin Copper alloy PA SH Surface Mount, Right Angle Tin UL94V-0 White SMD,P=1mm,\u5367\u8d34 Wire To Board Connector ROHS"
+ },
+ "C1634": {
+  "model": "CL10C100JB8NNNC",
+  "brand": "Samsung Electro-Mechanics",
+  "pkg": "0603",
+  "stock": 1908616,
+  "type": "Basic",
+  "desc": "10pF 50V C0G \u00b15% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C167223": {
+  "model": "FXL0630-100-M",
+  "brand": "cjiang (Changjiang Microelectronics Tech)",
+  "pkg": "SMD,7x6.6mm",
+  "stock": 371722,
+  "type": "Extended",
+  "desc": "10uH 4.5A 5.5A 68m\u03a9 Consumer grade Molded inductor \u00b120% SMD,7x6.6mm Molding Power Inductors ROHS"
+ },
+ "C17414": {
+  "model": "0805W8F1002T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0805",
+  "stock": 46801719,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 10k\u03a9 125mW 150V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0805 Chip Resistor - Surface Mount ROHS"
+ },
+ "C177242": {
+  "model": "FXL0420-100-M",
+  "brand": "cjiang (Changjiang Microelectronics Tech)",
+  "pkg": "SMD,4.4x4.2mm",
+  "stock": 198732,
+  "type": "Extended",
+  "desc": "1.6A 10uH 2.2A 282m\u03a9 Consumer grade Molded inductor \u00b120% SMD,4.4x4.2mm Molding Power Inductors ROHS"
+ },
+ "C17969": {
+  "model": "1206W4F470JT5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "1206",
+  "stock": 311046,
+  "type": "Extended",
+  "desc": "-55\u2103~+155\u2103 200V 250mW 47\u03a9 Thick Film Resistor \u00b11% \u00b1200ppm/\u2103 1206 Chip Resistor - Surface Mount ROHS"
+ },
+ "C191023": {
+  "model": "1N5819WS",
+  "brand": "Guangdong Hottech",
+  "pkg": "SOD-323",
+  "stock": 3730479,
+  "type": "Basic",
+  "desc": "1 Independent 1A 25A 40V 500uA@40V 600mV@1A SOD-323 Schottky Diodes ROHS"
+ },
+ "C20917": {
+  "model": "AO3400A",
+  "brand": "Alpha & Omega Semicon",
+  "pkg": "SOT-23",
+  "stock": 1172025,
+  "type": "Basic",
+  "desc": "-55\u2103~+150\u2103 1 N-channel 1.45V 1.4W 30V 48m\u03a9@2.5V 5.7A 50pF 630pF 75pF 7nC@10V N-Channel SOT-23 MOSFETs ROHS"
+ },
+ "C21189": {
+  "model": "0603WAF0000T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 16470603,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 0\u03a9 100mW 75V Thick Film Resistor \u00b11% 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C21190": {
+  "model": "0603WAF1001T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 31664835,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C22775": {
+  "model": "0603WAF1000T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 10559545,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 100\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C22788": {
+  "model": "0603WAF1243T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 232473,
+  "type": "Extended",
+  "desc": "-55\u2103~+155\u2103 100mW 124k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C22843": {
+  "model": "0603WAF1501T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 2805016,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 1.5k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C22859": {
+  "model": "0603WAF100JT5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 5467889,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 10\u03a9 75V Thick Film Resistor \u00b11% \u00b1400ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C2286": {
+  "model": "KT-0603R",
+  "brand": "Hubei KENTO Elec",
+  "pkg": "0603",
+  "stock": 8630988,
+  "type": "Basic",
+  "desc": "-40\u2103~+85\u2103 1.6mm x 0.8mm square LED 1.8V~2.4V 120\u00b0 20mA 300mcd 40mW 615nm~630nm 645nm Discrete Diode Red Water Clear 0603 LED Indication - Discrete ROHS"
+ },
+ "C22935": {
+  "model": "0603WAF1004T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 5279929,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 1M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C2297": {
+  "model": "KT-0805G",
+  "brand": "Hubei KENTO Elec",
+  "pkg": "0805",
+  "stock": 3141147,
+  "type": "Basic",
+  "desc": "-40\u2103~+85\u2103 100mW 120\u00b0 2.6V~3.1V 430mcd 513nm~528nm 525nm 5mA Discrete Diode Emerald Green Water Clear 0805 LED Indication - Discrete ROHS"
+ },
+ "C22978": {
+  "model": "0603WAF3301T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 4188604,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 3.3k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23138": {
+  "model": "0603WAF3300T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 2580001,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 330\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23162": {
+  "model": "0603WAF4701T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 14849123,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 4.7k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23163": {
+  "model": "0603WAF4704T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 111290,
+  "type": "Extended",
+  "desc": "-55\u2103~+155\u2103 100mW 4.7M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23178": {
+  "model": "0603WAF4703T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 802545,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 470k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23186": {
+  "model": "0603WAF5101T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 18881080,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 5.1k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23193": {
+  "model": "0603WAF5100T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 3569568,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 510\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23196": {
+  "model": "0603WAF5102T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 2539225,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 51k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C23206": {
+  "model": "0603WAF5602T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 648091,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 56k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C238096": {
+  "model": "2998",
+  "brand": "Keystone",
+  "pkg": "-",
+  "stock": 61,
+  "type": "Extended",
+  "desc": "- Battery Snap ROHS"
+ },
+ "C25803": {
+  "model": "0603WAF1003T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 14139951,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100k\u03a9 100mW 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C25804": {
+  "model": "0603WAF1002T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 44597517,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 10k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C25808": {
+  "model": "0603WAF1203T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 1038845,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 120k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C2681320": {
+  "model": "TPS22917DBVR",
+  "brand": "Texas Instruments",
+  "pkg": "SOT-23-6",
+  "stock": 18960,
+  "type": "Extended",
+  "desc": "-40\u2103~+125\u2103 0V~5.5V 1 2A 80m\u03a9 Active High Load Switch Output discharge function\u3001Soft-start\u3001Reverse current blocking SOT-23-6 Power Distribution Switches ROHS"
+ },
+ "C28323": {
+  "model": "CL21B105KBFNNNE",
+  "brand": "Samsung Electro-Mechanics",
+  "pkg": "0805",
+  "stock": 4144192,
+  "type": "Basic",
+  "desc": "1uF 50V X7R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C2908821": {
+  "model": "PMEG6030ELPX",
+  "brand": "Nexperia",
+  "pkg": "SOD-128",
+  "stock": 3243,
+  "type": "Extended",
+  "desc": "1 Independent 340nA@60V 3A 600mV@3A 60V SOD-128 Schottky Diodes ROHS"
+ },
+ "C2909890": {
+  "model": "SHT40-AD1B-R2",
+  "brand": "Sensirion",
+  "pkg": "DFN-4-EP(1.5x1.5)",
+  "stock": 13450,
+  "type": "Extended",
+  "desc": "-40\u2103~+125\u2103 0%RH~100%RH 1.08V~3.6V 16bit 400nA Factory calibration\u3001Built-in heater I2C \u00b10.2\u2103 \u00b11.8%RH DFN-4-EP(1.5x1.5) Temperature and Humidity Sensor ROHS"
+ },
+ "C2913198": {
+  "model": "ESP32-S3-WROOM-1-N8",
+  "brand": "Espressif Systems",
+  "pkg": "SMD,25.5x18mm",
+  "stock": 5858,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 -98.2dBm 2.4GHz 20.5dBm 355mA 3V~3.6V 95mA Bluetooth5.0 ESP32-S3 Chip On-board PCB Antenna UART\u3001SPI\u3001I2C\u3001I2S\u3001USB SMD,25.5x18mm WiFi Modules ROHS"
+ },
+ "C3174425": {
+  "model": "132134",
+  "brand": "Amphenol ICC",
+  "pkg": "Plugin",
+  "stock": 908,
+  "type": "Extended",
+  "desc": "-65\u2103~+165\u2103 1 18GHz 50\u03a9 9.53mm Board Side Inner Bore Positive Pin SMA \u63d2\u4ef6 Coaxial Connectors (RF) ROHS"
+ },
+ "C318884": {
+  "model": "TS-1187A-B-A-B",
+  "brand": "XKB Connection",
+  "pkg": "SMD-4P,5.1x5.1mm",
+  "stock": 778366,
+  "type": "Basic",
+  "desc": "-30\u2103~+85\u2103 1.5mm 1.6N 100,000 cycles 12V 5.1mm 5.1mm 50mA Gold No Round Button SPST Surface Mount,Vertical Without Bracket SMD-4P,5.1x5.1mm Tactile Switches ROHS"
+ },
+ "C3200405": {
+  "model": "TPS62933DRLR",
+  "brand": "Texas Instruments",
+  "pkg": "SOT-583",
+  "stock": 2687,
+  "type": "Extended",
+  "desc": "-40\u2103~+150\u2103@(TJ) 1 12uA 2.2MHz 3.8V~30V 3A 800mV~22V Adjustable Buck Buck Built-in Yes SOT-583 DC-DC Converters ROHS"
+ },
+ "C32677": {
+  "model": "PSM712-LF-T7",
+  "brand": "ProTek Devices",
+  "pkg": "SOT-23",
+  "stock": 121019,
+  "type": "Basic",
+  "desc": "-55\u2103~+150\u2103 12V 13.3V 19V 1uA\u300120uA 30A@8/20us\u300134A@8/20us 600W@8/20us 75pF IEC 61000-4-2\u3001IEC 61000-4-5\u3001IEC 61000-4-4 TVS Unidirectional SOT-23 ESD and Surge Protection (TVS/ESD) ROHS"
+ },
+ "C37593": {
+  "model": "ADS1115IDGSR",
+  "brand": "Texas Instruments",
+  "pkg": "VSSOP-10",
+  "stock": 5274,
+  "type": "Extended",
+  "desc": "-40\u2103~+125\u2103 16 1LSB 2 2.048V 2V~5.5V 500nA 860Hz 8Hz\u300116Hz\u300132Hz\u300164Hz\u3001128Hz\u3001250Hz\u3001475Hz\u3001860Hz Built-in Built-in I2C Sigma-Delta Support Yes VSSOP-10 Analog to Digital Converters (ADC) ROHS"
+ },
+ "C40912": {
+  "model": "BSS138-7-F",
+  "brand": "Diodes Incorporated",
+  "pkg": "SOT-23",
+  "stock": 381279,
+  "type": "Extended",
+  "desc": "-55\u2103~+150\u2103 1 N-channel 1.2V 1.4\u03a9@10V 200mA 25pF 300mW 50V 50pF 8pF SOT-23 MOSFETs ROHS"
+ },
+ "C411293": {
+  "model": "E22-900M22S",
+  "brand": "Chengdu Ebyte Elec Tech",
+  "pkg": "SMD,20x14mm",
+  "stock": 1366,
+  "type": "Extended",
+  "desc": "-147dBm 119mA 2.5V~3.7V 22.3dBm 6.8mA 7km Continuous frequency coverage FSK\u3001LoRa SPI Stamp Hole Antenna\u3001IPEX interface SMD,20x14mm LoRa Modules ROHS"
+ },
+ "C4153167": {
+  "model": "MAX-M10S-00B",
+  "brand": "U-BLOX",
+  "pkg": "LCC-18(9.7x10.1)",
+  "stock": 590,
+  "type": "Extended",
+  "desc": "LCC-18(9.7x10.1) GNSS Modules ROHS"
+ },
+ "C4184": {
+  "model": "0603WAF2002T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 5341447,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 20k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C4190": {
+  "model": "0603WAF2201T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 4380060,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 2.2k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C4216": {
+  "model": "0603WAF3302T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 2792791,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 33k\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C426766": {
+  "model": "BAS70H,115",
+  "brand": "Nexperia",
+  "pkg": "SOD-123F",
+  "stock": 202451,
+  "type": "Extended",
+  "desc": "1 Independent 100mA 10uA@70V 410mV@1mA 70V 70mA SOD-123F Schottky Diodes ROHS"
+ },
+ "C441747": {
+  "model": "PKLCS1212E40A1-R1",
+  "brand": "Murata Electronics",
+  "pkg": "SMD,12x12mm",
+  "stock": 1634,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 12mm 12mm 3mm 4kHz 75dB Passive (Externally Driven) Piezoelectric SMD \u00b112.5V SMD,12x12mm Buzzers ROHS"
+ },
+ "C46550459": {
+  "model": "MA10V470M6X8",
+  "brand": "jieerrui",
+  "pkg": "SMD,D6.3xL7.7mm",
+  "stock": 36523,
+  "type": "Extended",
+  "desc": "-55\u2103~+105\u2103 10V 2000hrs@105\u2103 20m\u03a9@100kHz 3.1A@100kHz 470uF 6.3mm 7mm Polarized Polymer \u00b120% SMD,D6.3xL7.7mm Polymer Aluminum Capacitors ROHS"
+ },
+ "C470892": {
+  "model": "PE4259-63",
+  "brand": "pSemi",
+  "pkg": "SC-70-6",
+  "stock": 14032,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 0.35dB 1.8V~3.3V 10MHz~3GHz 30dB 33.5dBm Integrated control logic SPDT SC-70-6 RF Switches ROHS"
+ },
+ "C473912": {
+  "model": "TPL5010DDCR",
+  "brand": "Texas Instruments",
+  "pkg": "SOT-23-Thin-6",
+  "stock": 68089,
+  "type": "Extended",
+  "desc": "-40\u2103~+105\u2103 1.8V~5.5V 35nA SOT-23-Thin-6 Timers / Counters ROHS"
+ },
+ "C474920": {
+  "model": "KF128-2.54-2P",
+  "brand": "Cixi Kefa Elec",
+  "pkg": "Plugin,P=2.54mm",
+  "stock": 13010,
+  "type": "Extended",
+  "desc": "-40\u2103~+105\u2103 1 1 130V 18~26 1x2P 2 2.54mm 2P 8A Green Through Hole \u63d2\u4ef6,P=2.54mm Screw Terminal Blocks ROHS"
+ },
+ "C474922": {
+  "model": "KF128-2.54-4P",
+  "brand": "Cixi Kefa Elec",
+  "pkg": "Plugin,P=2.54mm",
+  "stock": 10398,
+  "type": "Extended",
+  "desc": "-40\u2103~+105\u2103 1 1 130V 18~26 1x4P 2.54mm 4 4P 8A Green Through Hole \u63d2\u4ef6,P=2.54mm Screw Terminal Blocks ROHS"
+ },
+ "C49678": {
+  "model": "CC0805KRX7R9BB104",
+  "brand": "YAGEO",
+  "pkg": "0805",
+  "stock": 23426504,
+  "type": "Basic",
+  "desc": "100nF 50V X7R \u00b110% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+ },
+ "C49851": {
+  "model": "INA226AIDGSR",
+  "brand": "Texas Instruments",
+  "pkg": "VSSOP-10",
+  "stock": 54992,
+  "type": "Extended",
+  "desc": "-40\u2103~+125\u2103 0.1uV/\u2103 0V~36V 100pA 140dB 2.5uV 2.7V~5.5V 330uA High-side detection\u3001Low-side detection\u3001Bidirectional detection\u3001Power monitoring\u3001Digital output interface\u3001Programmable threshold alarm\u3001Enable/shutdown function \u00b140V VSSOP-10 Current Sense Amplifiers ROHS"
+ },
+ "C500741": {
+  "model": "LR2512D-3W-20mR-1%",
+  "brand": "Milliohm",
+  "pkg": "2512",
+  "stock": 3262,
+  "type": "Extended",
+  "desc": "20m\u03a9 25ppm/\u2103~+50ppm/\u2103 3W Current Sense Resistor SMD \u00b11% 2512 Current Sense Resistors / Shunt Resistors ROHS"
+ },
+ "C50793": {
+  "model": "NC7WZ14P6X",
+  "brand": "onsemi",
+  "pkg": "SC-70-6(SOT-363)",
+  "stock": 9445,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 1.4V~3.6V 1.65V~5.5V 1uA 2 2 200mV~1.2V 32mA 32mA 4.9ns@5V,50pF 7WZ Series Schmitt trigger \u7535\u6e90\u5173\u65ad\u4fdd\u62a4\u3001\u566a\u58f0\u6291\u5236\u529f\u80fd SC-70-6(SOT-363) Inverters ROHS"
+ },
+ "C51118": {
+  "model": "AP2112K-3.3TRG1",
+  "brand": "Diodes Incorporated",
+  "pkg": "SOT-25-5",
+  "stock": 26501,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103@(Ta) 1 250mV@(600mA) 3.3V 50uVrms 55uA 600mA 65dB@(1kHz) 6V Fixed Over Current Protection\u3001Thermal Shutdown\u3001Enable control Positive SOT-25-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS"
+ },
+ "C5219272": {
+  "model": "TPS62933FDRLR",
+  "brand": "Texas Instruments",
+  "pkg": "SOT-583",
+  "stock": 3177,
+  "type": "Extended",
+  "desc": "-40\u2103~+150\u2103@(TJ) 1 125uA 2.2MHz 3.8V~30V 3A 800mV~22V Adjustable Buck Buck Built-in Yes SOT-583 DC-DC Converters ROHS"
+ },
+ "C53286104": {
+  "model": "MAX3491ESD-TUDI",
+  "brand": "Tudi",
+  "pkg": "SOP-14",
+  "stock": 2412,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 1 1 10Mbps 32 3V~5.5V Enable shutdown\u3001Overcurrent Protection\u3001Thermal shutdown protection\u3001Low-power mode\u3001Tx/Rx enable Full-Duplex Transceiver \u00b115kV SOP-14 RS-485 / RS-422 ICs ROHS"
+ },
+ "C5337023": {
+  "model": "SS4-10-3.00-L-D-K-TR",
+  "brand": "Samtec",
+  "pkg": "SMD,P=0.4mm",
+  "stock": 9,
+  "type": "Extended",
+  "desc": "-55\u2103~+125\u2103 0.4mm 1.6A 2 20P Gold Phosphor bronze Surface Mount,Vertical SMD,P=0.4mm Board-to-Board and Backplane Connector ROHS"
+ },
+ "C5362283": {
+  "model": "BMP581",
+  "brand": "Bosch Sensortec",
+  "pkg": "LGA-10(2x2)",
+  "stock": 9787,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 0.5pa/K 1.71V~3.6V 1uA 30Kpa~1.25bar 6pa I2C\u3001SPI On-chip temperature compensation\u3001Integrated ADC and digital interface\u3001Standby mode\u3001On-chip temperature output LGA-10(2x2) Pressure Sensors ROHS"
+ },
+ "C71911": {
+  "model": "16-213SDRC/S530-A3/TR8",
+  "brand": "Everlight Elec",
+  "pkg": "0402",
+  "stock": 35640,
+  "type": "Extended",
+  "desc": "-40\u2103~+85\u2103 120\u00b0 20mA 2V 43mcd 639nm 650nm Red Water Clear 0402 LED Indication - Discrete ROHS"
+ },
+ "C7250": {
+  "model": "0603WAF1005T5E",
+  "brand": "UNI-ROYAL(Uniroyal Elec)",
+  "pkg": "0603",
+  "stock": 976142,
+  "type": "Basic",
+  "desc": "-55\u2103~+155\u2103 100mW 10M\u03a9 75V Thick Film Resistor \u00b11% \u00b1100ppm/\u2103 0603 Chip Resistor - Surface Mount ROHS"
+ },
+ "C74090": {
+  "model": "BLM31PG330SN1L",
+  "brand": "Murata Electronics",
+  "pkg": "1206",
+  "stock": 57579,
+  "type": "Extended",
+  "desc": "1 33\u03a9@100MHz 6A 9m\u03a9 \u00b125% 1206 Ferrite Beads ROHS"
+ },
+ "C7519": {
+  "model": "USBLC6-2SC6",
+  "brand": "STMicroelectronics",
+  "pkg": "SOT-23-6L",
+  "stock": 37551,
+  "type": "Extended",
+  "desc": "-40\u2103~+125\u2103 150nA 17V 2 3.5pF 5.25V 5A 6V ESD IEC 61000-4-2 Unidirectional SOT-23-6L ESD and Surge Protection (TVS/ESD) ROHS"
+ },
+ "C81598": {
+  "model": "1N4148W",
+  "brand": "ST(Semtech)",
+  "pkg": "SOD-123",
+  "stock": 3048615,
+  "type": "Basic",
+  "desc": "150mA 1A 1V@50mA 1uA@75V 400mW 4ns 75V Independent SOD-123 Switching Diodes ROHS"
+ },
+ "C84256": {
+  "model": "NCD0805R1",
+  "brand": "Foshan NationStar Optoelectronics",
+  "pkg": "0805",
+  "stock": 3423003,
+  "type": "Basic",
+  "desc": "-30\u2103~+85\u2103 1.6V~2.6V 130\u00b0 195mcd 25mA 615nm~630nm 630nm 65mW Discrete Diode Red 0805 LED Indication - Discrete ROHS"
+ },
+ "C8545": {
+  "model": "2N7002",
+  "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+  "pkg": "SOT-23",
+  "stock": 6149874,
+  "type": "Basic",
+  "desc": "1 N-channel 115mA 2.5V 225mW 25pF 50pF 5pF 5\u03a9@10V 60V N-Channel \u00b120V SOT-23 MOSFETs ROHS"
+ },
+ "C8598": {
+  "model": "B5819W SL",
+  "brand": "Jiangsu Changjing Electronics Technology Co., Ltd.",
+  "pkg": "SOD-123",
+  "stock": 716553,
+  "type": "Basic",
+  "desc": "1A 40V 600mV@1A 9A Independent SOD-123 Schottky Diodes ROHS"
+ },
+ "C88373": {
+  "model": "U.FL-R-SMT-1(10)",
+  "brand": "HRS(Hirose)",
+  "pkg": "SMD",
+  "stock": 11807,
+  "type": "Extended",
+  "desc": "-40\u2103~+90\u2103 1 1.25mm 2mm 50\u03a9 6GHz Board Side IPEX Male Pin SMD Coaxial Connectors (RF) ROHS"
+ },
+ "C8963": {
+  "model": "SP3485EN-L/TR",
+  "brand": "MaxLinear",
+  "pkg": "SOIC-8",
+  "stock": 374041,
+  "type": "Basic",
+  "desc": "-40\u2103~+85\u2103 1 1 10Mbps 2mA 3.3V 32 Half-Duplex Transceiver SOIC-8 RS-485 / RS-422 ICs ROHS"
+ },
+ "C91241": {
+  "model": "TPS62177DQCR",
+  "brand": "Texas Instruments",
+  "pkg": "WSON-10-EP(2x3)",
+  "stock": 9991,
+  "type": "Extended",
+  "desc": "-40\u2103~+125\u2103@(TJ) 1 1MHz 22uA 3.3V 4.75V~28V 500mA Buck Buck Built-in Fixed Yes WSON-10-EP(2x3) DC-DC Converters ROHS"
+ },
+ "C96710": {
+  "model": "GZ2012D152TF",
+  "brand": "Sunlord",
+  "pkg": "0805",
+  "stock": 12425,
+  "type": "Extended",
+  "desc": "-55\u2103~+125\u2103 1 1.5k\u03a9@100MHz 400m\u03a9 500mA \u00b125% 0805 Ferrite Beads ROHS"
+ }
+}

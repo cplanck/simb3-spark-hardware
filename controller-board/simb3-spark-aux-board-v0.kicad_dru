@@ -1,0 +1,13 @@
+(version 1)
+
+# EXCEPTION, not a fix. The Alps SKRTLAE010 land pattern puts its locating holes about 0.10 mm from its own pads.
+# This applies only to those switches. Confirm with the fab before ordering (docs/parts.md risk 5).
+(rule "SKRTLAE010 own land pattern"
+	(constraint hole_clearance (min 0.09mm))
+	(condition "A.memberOfFootprint('SW*') && B.memberOfFootprint('SW*')"))
+
+# Keep the area in front of J1's mouth clear for the mating plug. JP1 (flat solder jumper) is allowed there
+# on purpose, so it can be reached with an iron.
+(rule "J1 mating plug keepout"
+	(constraint disallow footprint)
+	(condition "A.intersectsArea('J1 mating plug') && A.Reference != 'JP1' && A.Reference != 'J1'"))
