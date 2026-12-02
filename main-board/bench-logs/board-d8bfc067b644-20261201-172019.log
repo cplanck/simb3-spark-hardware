@@ -1,0 +1,176 @@
+selftest
+Selftest: about a minute. Look at the red status LED and the blue LEDs, listen for the buzzer.
+
+-- 1. MCU
+  PASS module flash (N8)            8 MB                                       (expect 8 MB)
+  PASS module PSRAM (N8 has none)   0 bytes                                    (expect 0)
+  INFO reset reason                 USB (reset by the USB host: upload or co   (expect -)
+  PASS BOOT button idle (GPIO0)     1                                          (expect 1 (R 10k to +3.3V))
+
+-- 2. Power rails and sequencing
+  PASS +3.3V SW off: SDA, SCL       0 0                                        (expect 0 0 (pull-ups unpowered))
+[+3.3V SW on for this command]
+  PASS REG_SLEEP high (rule 20)     1                                          (expect 1 = normal mode)
+  PASS +3.3V SW on: SDA, SCL        1 1                                        (expect 1 1 (R177, R178 to the rail))
+  PASS expander TCA9539 at 0x74     found in reset state (all inputs)          (expect answers)
+  PASS expander write / read (P01)  1 then 0                                   (expect reads 1 then 0)
+  PASS TOP_nRE idles high (R51)     1                                          (expect 1)
+  PASS I2C scan                     0 missing (run `i2c` for the list)         (expect 0x40 0x44 0x46 0x48 0x74 answer)
+  INFO USB plugged in               +5V may be only 4.6 V: Iridium results not  (expect 5 V tests want a battery)
+note: USB is plugged in. Without a battery +5V is only about 4.6 V.
+[+5V on for this command]
+
+-- 3. Iridium 9603N
+Modem ON/OFF high. PWR LED D3 should light. Waiting for it to answer AT...
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << AT[FF][FF][FF][FF][FF][FE][FF][FF][CE]f[B8][E7][F1][89][D7][FB][FF][BF][84][F8][1F][FD];[A8][8F];.[1B][FF][FF][F6][1C][F4]s[00][00][00][00][00][00][00][00]   (no OK)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  >> AT
+  << (nothing received)
+  SKIP Iridium 9603N AT             no answer (modem not fitted, or not seated? (expect OK within 10 s)
+  >> AT*F
+  << (nothing received)
+note: no OK to AT*F (flush); switching off anyway.
+Modem off.
+
+-- 4. GNSS
+  PASS GNSS off: 0x42 silent        no acknowledge                             (expect no acknowledge)
+  PASS GNSS MAX-M10S at 0x42        acknowledge                                (expect acknowledge)
+  PASS GNSS NMEA stream             13 good, 0 bad checksum, 402 bytes         (expect >= 3 good sentences in 3 s)
+  INFO GNSS fix                     quality 0, 0 satellites                    (expect needs sky view and time)
+
+-- 5. Controller port and +12V
+note: USB is plugged in. Without a battery +12V cannot regulate.
+  PASS ctrl receiver off (12V off)  0 / 1                                      (expect follows pull: 0 / 1)
+  PASS ctrl receiver on (12V on)    1 / 1                                      (expect 1 / 1 when idle)
+note: USB is plugged in. Without a battery +12V cannot regulate.
+[+12V on for this command]
+  SKIP controller frames            nothing received (no controller on J9?)    (expect >= 2 good in 6 s)
+[+12V off again]
+
+-- 6. Maxbotix
+  SKIP Maxbotix reading             nothing received (no sensor on J104?)      (expect R....<CR> lines)
+
+-- 7. LEDs and buzzer
+  INFO status LED D108              blinked once                               (expect LOOK: red LED lit 0.4 s)
+  SKIP blue LEDs                    +0.0 mA (no LEDs on J105?)                 (expect supply current rises > 5 mA)
+  INFO buzzer LS101                 150 ms tone sent                           (expect LISTEN: 4 kHz chirp)
+[+5V off again]
+
+-- 8. Batteries and MAIN_OK
+  PASS INA226 U104 identity         5449 / 2260                                (expect 5449 / 2260)
+  PASS taps off (MEAS_EN low)       main 0 mV, backup 0 mV                     (expect < 60 mV each)
+  SKIP main pack voltage            0.00 V: nothing on J101                    (expect 9 to 18 V)
+  SKIP backup cell voltage          0.00 V: nothing on J102                    (expect 6 to 9.6 V)
+  PASS MAIN_OK (GPIO17)             0 at 0.00 V main                           (expect 0 (main absent))
+  SKIP supply current (R117)        0.0 mA with no battery (USB feeds +3.3V pas (expect 5 to 400 mA on battery)
+
+-- 9. Pyranometer ADC
+  PASS ADS1115 U14 conversion       ok                                         (expect completes, config reads back)
+  INFO pyranometer inputs           incident 0.000 mV, reflected 0.000 mV      (expect open inputs float; short to read 0)
+
+-- 10. Top temperature string
+  PASS top SP3485 loop-back         low ok, high ok                            (expect RO follows DI low and high)
+  PASS one-wire line idle (R45)     1                                          (expect 1)
+  SKIP top string                   no presence pulse, 0 RS-485 bytes (no strin (expect one-wire or RS-485 string)
+
+-- 11. Air sensors
+  PASS SHT40 U113                   23.64 C, 25.4 %RH                          (expect CRC ok, -45..60 C, 0..100 %)
+  PASS BMP581 U114 chip id          0x50                                       (expect 0x50)
+  PASS BMP581 pressure              836.55 hPa, 23.41 C                        (expect 300 to 1100 hPa)
+  PASS BMP581 interrupt off (rule 19 INT_CONFIG 0x35                            (expect int_en = 0)
+
+-- 12. Watchdog
+  INFO WDT kick                     WDT_DONE pulsed, WAKE pin = 0              (expect one DONE pulse sent)
+  SKIP WDT WAKE pulse               none yet in 35 s of uptime                 (expect one per 59 min)
+
+-- 13. LoRa
+  PASS LoRa SX1262 (E22) on SPI     BUSY fell, 14 24, status 0x2A              (expect BUSY falls, sync word 14 24)
+  INFO LoRa NRST own pull-up        releases reset by itself                   (expect open question 10)
+
+     | test                         | measured                                   | expected
+-----+------------------------------+--------------------------------------------+----------------------
+PASS | module flash (N8)            | 8 MB                                       | 8 MB
+PASS | module PSRAM (N8 has none)   | 0 bytes                                    | 0
+INFO | reset reason                 | USB (reset by the USB host: upload or co   | -
+PASS | BOOT button idle (GPIO0)     | 1                                          | 1 (R 10k to +3.3V)
+PASS | +3.3V SW off: SDA, SCL       | 0 0                                        | 0 0 (pull-ups unpowered)
+PASS | REG_SLEEP high (rule 20)     | 1                                          | 1 = normal mode
+PASS | +3.3V SW on: SDA, SCL        | 1 1                                        | 1 1 (R177, R178 to the rail)
+PASS | expander TCA9539 at 0x74     | found in reset state (all inputs)          | answers
+PASS | expander write / read (P01)  | 1 then 0                                   | reads 1 then 0
+PASS | TOP_nRE idles high (R51)     | 1                                          | 1
+PASS | I2C scan                     | 0 missing (run `i2c` for the list)         | 0x40 0x44 0x46 0x48 0x74 answer
+INFO | USB plugged in               | +5V may be only 4.6 V: Iridium results not  | 5 V tests want a battery
+SKIP | Iridium 9603N AT             | no answer (modem not fitted, or not seated? | OK within 10 s
+PASS | GNSS off: 0x42 silent        | no acknowledge                             | no acknowledge
+PASS | GNSS MAX-M10S at 0x42        | acknowledge                                | acknowledge
+PASS | GNSS NMEA stream             | 13 good, 0 bad checksum, 402 bytes         | >= 3 good sentences in 3 s
+INFO | GNSS fix                     | quality 0, 0 satellites                    | needs sky view and time
+PASS | ctrl receiver off (12V off)  | 0 / 1                                      | follows pull: 0 / 1
+PASS | ctrl receiver on (12V on)    | 1 / 1                                      | 1 / 1 when idle
+SKIP | controller frames            | nothing received (no controller on J9?)    | >= 2 good in 6 s
+SKIP | Maxbotix reading             | nothing received (no sensor on J104?)      | R....<CR> lines
+INFO | status LED D108              | blinked once                               | LOOK: red LED lit 0.4 s
+SKIP | blue LEDs                    | +0.0 mA (no LEDs on J105?)                 | supply current rises > 5 mA
+INFO | buzzer LS101                 | 150 ms tone sent                           | LISTEN: 4 kHz chirp
+PASS | INA226 U104 identity         | 5449 / 2260                                | 5449 / 2260
+PASS | taps off (MEAS_EN low)       | main 0 mV, backup 0 mV                     | < 60 mV each
+SKIP | main pack voltage            | 0.00 V: nothing on J101                    | 9 to 18 V
+SKIP | backup cell voltage          | 0.00 V: nothing on J102                    | 6 to 9.6 V
+PASS | MAIN_OK (GPIO17)             | 0 at 0.00 V main                           | 0 (main absent)
+SKIP | supply current (R117)        | 0.0 mA with no battery (USB feeds +3.3V pas | 5 to 400 mA on battery
+PASS | ADS1115 U14 conversion       | ok                                         | completes, config reads back
+INFO | pyranometer inputs           | incident 0.000 mV, reflected 0.000 mV      | open inputs float; short to read 0
+PASS | top SP3485 loop-back         | low ok, high ok                            | RO follows DI low and high
+PASS | one-wire line idle (R45)     | 1                                          | 1
+SKIP | top string                   | no presence pulse, 0 RS-485 bytes (no strin | one-wire or RS-485 string
+PASS | SHT40 U113                   | 23.64 C, 25.4 %RH                          | CRC ok, -45..60 C, 0..100 %
+PASS | BMP581 U114 chip id          | 0x50                                       | 0x50
+PASS | BMP581 pressure              | 836.55 hPa, 23.41 C                        | 300 to 1100 hPa
+PASS | BMP581 interrupt off (rule 19 | INT_CONFIG 0x35                            | int_en = 0
+INFO | WDT kick                     | WDT_DONE pulsed, WAKE pin = 0              | one DONE pulse sent
+SKIP | WDT WAKE pulse               | none yet in 35 s of uptime                 | one per 59 min
+PASS | LoRa SX1262 (E22) on SPI     | BUSY fell, 14 24, status 0x2A              | BUSY falls, sync word 14 24
+INFO | LoRa NRST own pull-up        | releases reset by itself                   | open question 10
+
+26 PASS, 0 FAIL, 9 SKIP, 8 INFO
+Not covered here: rail voltages (meter), Iridium transmit (`iri send`), GNSS fix (`gnss fix`),
+sleep current and wake sources (`sleep`), watchdog reset (`wdt stop`).
+[+3.3V SW off again]
+v6.0> 
