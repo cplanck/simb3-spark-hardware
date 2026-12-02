@@ -6,7 +6,7 @@ Board numbers are Cameron's labels; the address is the ESP32-S3 MAC, which ident
 
 | Board | MAC | Selftest | Notes |
 |---|---|---|---|
-| 1 | d8:bf:c0:67:b5:4c | 24 PASS, 2 FAIL | INA226 U104 does not answer at 0x40 (both FAILs). Orientation correct by photo. Rework pending. Tested 2026-11-30 at home; no log here |
+| 1 | d8:bf:c0:67:b5:4c | 24 PASS, 2 FAIL | INA226 U104 silent at every address (`i2c` scan, 2026-12-01), so not an address-pin joint. Orientation correct by photo. Same result 2026-11-30 and 2026-12-01: a steady fault. Rework pending |
 | 2 | d8:bf:c0:67:b6:20 | 26 PASS, 0 FAIL | Bench board: power, Iridium AT, controller link, top string, Maxbotix, LEDs, pyranometer, LoRa all checked 2026-12-01. Log to be re-run (first log overwritten) |
 | 3 | d8:bf:c0:67:b6:4c | 26 PASS, 0 FAIL | |
 | 4 | d8:bf:c0:67:b6:44 | 26 PASS, 0 FAIL | |
