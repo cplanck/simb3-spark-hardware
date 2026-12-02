@@ -15,6 +15,8 @@ Flashed from a browser (Espressif esptool-js) with the single-file images in `fi
 
 - **Power:** bench supply on MAIN, all three rails correct at 12 V and 18 V (+3.3V SW, +5V, +12V).
 - **Iridium 9603N:** powers up and answers AT; model, firmware and IMEI 301434061840350 read back. Serial lines are the right way round. Signal 0 indoors: `iri csq` and `iri send` still owed outdoors.
+- **9 V backup (board 1):** `batt` reads main 13.95 V and backup 8.83 V (both taps correct; they read 0 mV when off). MAIN_OK falls to 0 the moment main is removed and returns to 1 when it is restored. With main off and USB unplugged, the 9 V battery alone holds +3.3V at J106 pin 3: the backup path works. Hand-over voltage and wake-on-main-lost not yet measured.
+- **Board triage:** all eight boards through `selftest`; seven clean. Board 1's INA226 U104 is dead (powered, grounded, I2C pins connected, silent at every address, even under pressure): replace it. Board 1 kept for bench use. Table: `bench-logs/README.md`.
 - **Controller link:** controller board (MAC e8:f6:0a:26:73:18, bench build) on J9: 85 good frames, 0 CRC errors, controller sees 12.1 V.
 
 ## What was ordered
