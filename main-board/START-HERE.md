@@ -102,4 +102,5 @@ Hardware lives in this folder (Dropbox, with the other PCB projects). Spark firm
 - Sleep current (about 15 uA estimated, against about 1 mA estimated on V5.1) is unmeasured on both boards. Joulescope both.
 - The 50 ohm antenna traces assume JLCPCB's standard 7628 four-layer stack-up, which was left on "no requirement" at order time. Check the production file they sent back, if one was requested.
 - The board-router repository had uncommitted changes on order day (the router improvements that routed this board). Make sure they were committed before relying on it again.
+- **Next revision (from the 2026-12 bench work):** ship JP3 (OW/485) bridged for **RS-485** (2-3), since most strings will be RS-485 string boards, and fix its silkscreen, which reads opposite to its pads. Give the PYRANOMETER inputs a ground reference (a GND screw and a resistor from each negative input to ground). Consider an RS-485 default for the `top_string_bus` setting to match.
 - Name on the silkscreen is `SIMB3 MAIN V6.0` (top) and `SIMB3 MAIN BOARD V6.0` (back). Cameron said this is not his usual form; fix the text in `tools/silk.py` for the next revision.
