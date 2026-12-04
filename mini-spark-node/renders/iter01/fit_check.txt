@@ -1,0 +1,2 @@
+iter01  clashes: -1
+(fit check run separately: python fitcheck.py)

@@ -1,0 +1,3 @@
+iter05
+iter05 (small, reversible form tweaks; bigger changes still wait for Cameron). Cap now has a rounded shoulder (R8 arc into a 45 deg band, CAP_SOFT_R / CAP_TOP_INSET) instead of a chamfer, still printable upside down without supports; cap screws moved onto the flat top. Visor widened 36 -> 42 mm so the face fills more of the nose, like the Spark. Pole socket shortened 35 -> 26 mm so the blue band reads as a band, not a can. Sensor now screws up into the keyed 12-sided nut (round shoulder pocket). All parts re-sliced clean: body 2h27, collar 1h19, cap 52m, pod 23m, nut 8m. Fit check 0 clashes; beam clears the pole.
+fit check: all clear

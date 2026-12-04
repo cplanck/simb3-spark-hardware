@@ -1,0 +1,16 @@
+iter02  clashes: 0
+  clear heltec    x body         interference     0.00 mm^3   closest surface  0.01 mm  (pegs in the Heltec mounting holes)
+  clear maxsonar  x body         interference     0.00 mm^3   closest surface  0.01 mm  (sensor shoulder seated in its pocket / thread through the floor)
+  clear maxsonar  x collar       interference     0.00 mm^3   closest surface  4.60 mm
+  clear maxsonar  x sounder_nut  interference     0.00 mm^3   closest surface  0.04 mm  (thread engagement (the nut screws onto the sensor))
+  clear lsm6dsox  x body         interference     0.00 mm^3   closest surface  0.40 mm
+  clear lsm6dsox  x collar       interference    -0.00 mm^3   closest surface  0.00 mm
+  clear inmp441   x body         interference     0.00 mm^3   closest surface  0.01 mm
+  clear inmp441   x sounder_nut  interference     0.00 mm^3   closest surface  4.02 mm
+  clear led10     x body         interference    -0.00 mm^3   closest surface  0.01 mm
+  clear led10     x visor        interference     0.00 mm^3   closest surface  3.49 mm
+  clear led10     x cap          interference     0.00 mm^3   closest surface  3.52 mm
+  clear battery   x collar       interference     0.00 mm^3   closest surface  0.50 mm
+  clear pole      x collar       interference    -0.00 mm^3   closest surface  0.02 mm  (pole seated in the socket)
+  clear sma       x cap          interference     0.00 mm^3   closest surface  0.01 mm  (bulkhead nut clamps the cap)
+  info  15 deg beam vs pole: touches the pole ~46 mm below the horn mouth (grazing, parallel surface)

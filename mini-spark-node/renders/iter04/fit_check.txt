@@ -1,0 +1,33 @@
+iter04  clashes: 0
+interference = overlapping volume (manifold3d booleans on the meshes).
+closest surface ~0.00 is a designed face-to-face seat (board on its pads, sensor
+shoulder on its pocket ceiling, pole end on the plate, LED flange on its seat);
+the radial fits are listed under 'designed radial clearances' (LOW = under 0.2 mm).
+  clear heltec    x body         interference     0.00 mm^3   closest surface  0.02 mm  (board resting on its end pads)
+  clear maxsonar  x body         interference     0.00 mm^3   closest surface  3.20 mm  (sensor shoulder seated in its pocket / thread through the floor)
+  clear maxsonar  x sounder_pod  interference     0.00 mm^3   closest surface  0.01 mm
+  clear maxsonar  x sounder_nut  interference     0.00 mm^3   closest surface  0.11 mm  (thread engagement (the nut screws onto the sensor))
+  clear lsm6dsox  x body         interference     0.00 mm^3   closest surface  0.40 mm
+  clear lsm6dsox  x collar       interference     0.00 mm^3   closest surface  0.00 mm
+  clear inmp441   x body         interference     0.00 mm^3   closest surface  0.01 mm
+  clear led10     x body         interference     0.00 mm^3   closest surface  0.01 mm
+  clear led10     x visor        interference     0.00 mm^3   closest surface  3.49 mm
+  clear led10     x cap          interference     0.00 mm^3   closest surface  3.52 mm
+  clear battery   x collar       interference     0.00 mm^3   closest surface  0.50 mm
+  clear pole      x collar       interference    -0.00 mm^3   closest surface  0.01 mm  (pole seated in the socket)
+  clear sma       x cap          interference     0.00 mm^3   closest surface  0.00 mm  (bulkhead nut clamps the cap)
+  ok    15 deg beam + 10 mm margin clears the pole over 2 m (sensor tilted 18 deg forward)
+  designed radial clearances:
+        PVC pole in socket               0.30 mm
+        Heltec board edge to cradle walls 0.25 mm
+        LED body in its hole             0.25 mm
+        LED flange in its counterbore    0.30 mm
+        LiPo in sleeve (per side)        0.50 mm
+        MaxSonar thread in pod hole      0.40 mm
+        MaxSonar octagon in its pocket   0.30 mm
+        printed nut thread on sensor     0.40 mm
+        nut in its 12-sided pocket       0.30 mm
+        cap spigot in body rim           0.25 mm
+        mic board in pocket              0.25 mm
+        IMU board in pocket              0.25 mm
+        M3 screws in clearance holes     0.25 mm
