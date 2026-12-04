@@ -19,9 +19,10 @@ pv.OFF_SCREEN = True
 HERE = ms.HERE
 RENDERS = os.path.join(HERE, "renders")
 
-PART_COL = {"body": "#E9EEF3", "visor": "#17191F", "cap": "#2453D6", "collar": "#2453D6", "sounder_nut": "#7D858F", "sounder_pod": "#2453D6"}
+PART_COL = {"body": "#E9EEF3", "cap": "#2453D6"}
 COMP_COL = {"heltec": "#2E8B57", "maxsonar": "#9AA4AF", "lsm6dsox": "#8E44AD", "inmp441": "#D9412B",
-            "led10": "#35A7FF", "battery": "#F39C12", "pole": "#D5D9DE", "sma": "#C9A227"}
+            "led10": "#35A7FF", "battery": "#F39C12", "pole": "#D5D9DE", "sma": "#C9A227",
+            "jam_nut": "#6B7280", "clamp_screws": "#B0B7C0"}
 
 
 def to_pv(m):
@@ -187,7 +188,7 @@ def main():
     p.enable_parallel_projection()
     p.camera.zoom(1.25)
     label(p, f"{name}: section X=0, front (face) to the right. Cut faces shaded dark.\n"
-             "green Heltec (cut across), orange LiPo in its sleeve, grey MaxSonar + nut, purple IMU,\n"
+             "green Heltec (cut across), orange LiPo on the floor, grey MaxSonar + jam nut, purple IMU in the floor,\n"
              "red mic, blue LED; yellow ghost = jumper keep-out; pale blue = 15 deg sonar beam")
     p.screenshot(os.path.join(out, "04_section_x0.png"))
     p.close()
@@ -207,15 +208,15 @@ def main():
     p.enable_parallel_projection()
     p.camera.zoom(1.35)
     label(p, f"{name}: section Y={ms.HEL_Y:.0f} through the Heltec, seen from the front.\n"
-             "(view from the front, so the head's left side is on the right): USB-C faces its slot in the side wall; LiPo sleeve below, inside the pipe")
+             "(view from the front, so the head's left side is on the right): USB-C faces its slot in the side wall; LiPo and IMU on the floor below")
     p.screenshot(os.path.join(out, "05_section_heltec.png"))
     p.close()
 
     # 5. exploded (vertical stack, components as coloured bodies)
     p = plotter((1300, 1600))
-    dz = {"cap": 125, "body": 0, "visor": 0, "collar": -85, "sounder_nut": 0, "sounder_pod": -45}
-    dxy = {"sounder_nut": (0, 40, -25)}
-    dzc = {"heltec": 70, "lsm6dsox": -40, "battery": -175, "maxsonar": -105, "inmp441": 0, "led10": 0,
+    dz = {"cap": 200, "body": 0}
+    dxy = {}
+    dzc = {"heltec": 145, "lsm6dsox": 105, "battery": 75, "maxsonar": -75, "jam_nut": 65, "clamp_screws": 145, "inmp441": 0, "led10": 0,
            "sma": 140, "pole": -250}
     for k, m in parts.items():
         off = dxy.get(k, (0, 0, dz[k]))
@@ -227,8 +228,8 @@ def main():
     p.view_vector((1.0, 1.25, 0.32), viewup=(0, 0, 1))
     p.reset_camera()
     p.camera.zoom(1.15)
-    label(p, f"{name}: exploded. cap / Heltec (green) / body+visor / jam nut / IMU (purple) / collar /\n"
-             "MaxSonar (grey) / LiPo (orange, lives in the collar sleeve) / pole")
+    label(p, f"{name}: exploded. cap / Heltec (green) + #4 clamp screws / IMU (purple) / LiPo (orange) /\n"
+             "jam nut / body / MaxSonar (grey) / pole")
     p.screenshot(os.path.join(out, "06_exploded.png"))
     p.close()
 

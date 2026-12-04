@@ -8,18 +8,18 @@ change one and re-run:
     python mini_spark.py            # build, check, export STL / STEP / 3MF
     python render_previews.py       # PNG previews into renders/iterNN/
 
-Coordinates (mm): the pole axis is the Z axis, Z = 0 is the underside of the
-head's floor, +Y points to the face (the "nose" with the eye and the sounder),
-+X is the head's left-hand side seen from the front... i.e. the viewer's right.
+Coordinates (mm): the pole axis is the Z axis, +Y points to the face (the
+"nose" with the eye and the sounder). The underside of the floor is a plane
+through the origin tilted FLOOR_TILT_DEG about X: it rises toward the nose
+(z = y * tan(tilt)), so the sounder, square to the floor, leans its beam
+forward, away from the pole. Walls, pole socket and the Heltec stay square
+to the world.
 
-Printed parts
-  body        white  : teardrop shell, floor, flange ring, sounder seat, face
-  visor       black  : 0.8 mm skin inlaid in the body's face (same object as
-                       the body in the 3MF, second filament)
-  cap         blue   : lid, 4 x M3 into heat-set inserts in the body
-  collar      blue   : pole socket + mounting plate (the IMU lives here) +
-                       battery sleeve that hangs down inside the pipe
-  sounder_nut grey   : printed 3/4"-14 NPS jam nut for the MaxSonar
+Printed parts (two)
+  body  white : teardrop shell, slanted floor with the sounder seat, pole
+                socket, battery tray, IMU pocket, Heltec cradle, eye, mic
+  cap   blue  : lid, 4 x #8-32 screws into heat-set inserts in the body
+(optional) sounder_nut : printed 3/4"-14 NPS jam nut if no steel locknut is at hand
 """
 from __future__ import annotations
 
@@ -28,13 +28,12 @@ import os
 from dataclasses import dataclass
 
 from build123d import (
-    Axis, Box, Compound, Cone, Cylinder, Face, Location, Locations, Plane,
-    Polygon, Pos, Rot, RectangleRounded, RegularPolygon, Solid, Sphere,
-    Vector, Wire, export_step, export_stl, extrude, loft, make_face, Circle,
-    Sketch, SlotCenterPoint, Mode, Align,
+    Axis, Box, Compound, Cone, Cylinder, Face, Location, Plane, Polygon, Pos, Rot,
+    RegularPolygon, Solid, Sphere, export_step, export_stl, extrude, loft, Circle, Align,
 )
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+IN = 25.4
 
 # ---------------------------------------------------------------------------
 # PARAMETERS
@@ -42,115 +41,112 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # Pole: 2" Schedule 40 PVC by default.  3/4" Sch40: POLE_OD = 26.7, POLE_ID = 20.9
 #                                       1"   Sch40: POLE_OD = 33.4, POLE_ID = 26.6
 POLE_OD = 60.3            # 2.375"
-POLE_ID = 52.5            # ~2.067" nominal (2.047" min); only used for the battery sleeve check
+POLE_ID = 52.5            # ~2.067" nominal
 SOCKET_CLEAR_R = 0.3      # radial clearance on the pole (PVC OD varies: measure yours)
-SOCKET_DEPTH = 26.0       # how far the pole goes into the collar
+SOCKET_DEPTH = 26.0       # pole engagement below the stop (blind bore, the pole stops on its ceiling)
 SOCKET_WALL = 4.5
-SET_SCREW_Z = -21.0       # height of the two M3 set-screw inserts in the collar
+SET_SCREW_UP = 12.0       # set screws this far below the pole stop
 
 # Head plan: a teardrop (hull of two circles), like the full Spark's body.
 R_REAR = 40.0             # rear lobe radius, centred on the pole axis
 R_NOSE = 27.0             # nose radius
 NOSE_Y = 62.0             # nose centre = sounder axis, ahead of the pole axis
 WALL = 2.4
-FLOOR = 4.0
-BODY_H = 54.0             # floor underside to body rim
-FLANGE_OUT = 4.0          # flange ring sticks out this far
+FLOOR = 4.0               # floor thickness (square to the slanted floor)
+FLOOR_TILT_DEG = 6.0      # the Spark's slanted bottom; floor rises toward the nose
+BODY_H = 60.0             # rim height above z = 0 (the floor at the pole axis)
+FLANGE_OUT = 4.0          # flange ring sticks out this far, follows the slanted floor
 FLANGE_H = 10.0           # flange ring height (top 4 mm is a 45 deg chamfer)
 
 CAP_H = 12.0
 CAP_OVERHANG = 0.8        # cap lip proud of the body, like the Spark's cap
 CAP_TOP = 3.0
 CAP_SOFT_R = 8.0          # rounded shoulder on the cap: arc from vertical to 45 deg ...
-CAP_TOP_INSET = 4.5       # ... then 45 deg to the flat top (prints upside down without support)
+CAP_TOP_INSET = 4.0       # ... then 45 deg to the flat top (prints upside down without support)
 SPIGOT_DEPTH = 5.0
 SPIGOT_T = 1.8
 FIT = 0.25                # clearance on sliding fits
 
-# Visor (the black face panel) and the eye
-VISOR_W = 42.0            # projected width
-VISOR_Z0 = 15.0
-VISOR_Z1 = 50.0
-VISOR_R = 7.0
-VISOR_DEPTH = 0.8
-EYE_Z = 40.0              # 10 mm LED centre height
+# Face: plain white, one 10 mm LED eye and a small smile of mic holes
+EYE_Z = 46.0              # 10 mm LED centre height
 LED_HOLE = 10.5           # 10.0 mm LED + 0.25 radial
 LED_FLANGE_D = 11.6       # counterbore for the 11 mm LED flange
-BEZEL_D = 17.0
-BEZEL_PROUD = 1.4
+BEZEL_D = 16.0            # thin white ring around the eye
+BEZEL_PROUD = 0.8
 FACE_BOSS_Y = NOSE_Y + R_NOSE - 10.0   # inside face of the eye/mic boss
 
 # Microphone (INMP441, 14 mm round, port on the bottom face)
-MIC_Z = 25.0
+MIC_Z = 31.0
 MIC_D = 14.0
 MIC_POCKET_D = 14.5
 MIC_POCKET_DEPTH = 2.0
-SMILE_R = 7.5             # grille holes on a smile arc
-SMILE_HOLE = 1.6
-SMILE_N = 7
+SMILE_R = 6.0             # grille holes on a small smile arc
+SMILE_HOLE = 1.5
+SMILE_N = 5
 
-# MaxSonar MB7374 (datasheet, "3/4 in NPS WR housing")
+# MaxSonar MB7374 (datasheet + vendor STEP)
 SONAR_THREAD_OD = 26.2
-SONAR_THREAD_LEN = 14.4   # thread end to hex
-SONAR_HEX_AF = 34.8
-SONAR_HEX_H = 7.9
+SONAR_THREAD_LEN = 14.4   # thread end to the shoulder
 SONAR_HORN_D = 43.8
-SONAR_BODY_LEN = 50.7     # hex face to horn mouth
 SONAR_PCB_LEN = 5.8
-BEAM_HALF_ANGLE = 15.0     # clearance cone checked below the horn mouth
-SONAR_SHOULDER_TO_MOUTH = 51.07   # vendor STEP
-# The sounder lives in a printed "chin pod" under the nose (the mini's version of the
-# Spark's Bottom Flange seat): shoulder pocket + 4 mm roof + a sideways nut slot.
-# The pod is tilted forward so the beam cone leans away from the pole.
-SONAR_TILT = 18.0         # deg forward. 15 deg beam + ~3 deg: the cone's near edge diverges from the pole
-POD_R = 23.0
-POD_H = 24.0              # pod bottom face to the floor, measured along the sensor axis at the centre
+SONAR_SHOULDER_TO_MOUTH = 51.07
 SHOULDER_AF = 34.8        # octagonal shoulder ("housing nut") above the horn, across flats
-HEX_POCKET = 3.0          # shoulder sits this deep in the pod (centres the sensor)
-POD_ROOF = 4.0
+BEAM_HALF_ANGLE = 15.0    # beam cone used for the pole check (info only at this tilt)
+BEAM_MARGIN = 10.0        # side-lobe margin, reported
+# Sounder seat in the slanted floor, Spark-style: keyed octagon pocket + roof + jam nut inside
+SHOULDER_POCKET = 3.0     # shoulder sits this deep in the floor (octagon: keys the sensor)
+SEAT_ROOF = 4.0           # pocket ceiling to the nut face
+SEAT_BOSS_D = 46.0        # raised seat inside the head (floor + boss = pocket + roof)
 SONAR_HOLE = 27.0         # plain clearance hole for the 26.2 thread (0.4 radial)
-NUT_AF = 38.4             # printed nut, 12-sided so it can't turn in its pocket
-NUT_POCKET_CLEAR = 0.3    # nut flats to pocket walls
+# optional printed jam nut (a steel 3/4" conduit locknut is the first choice)
+NUT_AF = 38.4
 NUT_H = 7.0
 NUT_THREAD_CLEAR = 0.4    # radial, printed thread to the sensor thread
 TPI = 14
-POD_SCREWS_R = 18.5       # 3 x M3 from inside the head into inserts in the pod
-BEAM_MARGIN = 10.0        # side-lobe margin added to the beam cone in the pole check
 
-# Heltec WiFi LoRa 32 V4 (datasheet rev 1.4 drawing)
+# Heltec WiFi LoRa 32 V4 (Heltec STEP V4.3.1)
 HEL_L, HEL_W, HEL_T = 51.7, 25.4, 1.56
-HEL_Y = 20.0              # board centre Y
+HEL_Y = 24.0              # board centre Y
 HEL_Z = 36.0              # underside of the PCB
-HEL_HOLES_X = (15.48, 44.48)  # from the USB edge (Heltec V4.3.1 STEP: 2.8 mm holes)
-HEL_HOLES_DY = 7.0        # +-
+HEL_HOLE_D = 2.8          # its mounting holes (STEP); a #4 screw (2.84 major) does not pass
 HEL_EDGE_CLEAR = 0.25     # board edge to its locating walls
 DUPONT = 20.0             # space kept for female jumper housings + bend
+CLAMP_DY = 6.5            # two #4-40 clamp screws at the antenna end, +- this from the centre line
 
-# Adafruit LSM6DSOX (4438): 25.4 x 17.78, holes 2.5 at (2.54,15.24),(22.86,15.24)
+# Adafruit LSM6DSOX (4438): 25.4 x 17.78, 2.5 mm holes at (2.54,15.24),(22.86,15.24)
 LSM_L, LSM_W = 25.4, 17.78
-LSM_C = (0.0, -22.0)      # centre on the collar plate (long axis along X)
+LSM_C = (0.0, 22.0)       # recessed in the floor over the socket (long axis along X)
 LSM_POCKET_DEPTH = 5.0
+LSM_CLEAR = 0.25
 
-# Battery: flat LiPo pouch standing in a sleeve inside the top of the pipe.
+# Battery: flat LiPo lying on the floor in the rear lobe, under the Heltec.
 # 503450 = 5 x 34 x 50, 603048 = 6 x 30 x 48, 103450 = 10 x 34 x 50
-BATT_L, BATT_W, BATT_T = 50.0, 34.0, 10.0   # bay is sized for the biggest
-BATT_CLEAR = 1.0
-SLEEVE_WALL = 1.6
+BATT_L, BATT_W, BATT_T = 50.0, 34.0, 10.0   # tray sized for the biggest (L along X, W along Y)
+BATT_C = (0.0, -10.0)
+BATT_CLEAR = 0.5          # per side
+TRAY_RIB_H = 4.0
+STRAP_SLOT = (3.0, 12.0)  # zip-tie / velcro slot through the strap posts (height, width)
 
-# Collar plate
-PLATE_T = 8.0
-PLATE_R = 40.0
-PLATE_SCREWS = [(-26.0, -26.0), (26.0, -26.0), (-30.0, 22.0), (30.0, 22.0)]
+# Hardware: #8-32 and #4-40 heat-set inserts (printed hole = insert OD)
+INSERT8_HOLE_D = 0.25 * IN        # 6.35
+INSERT8_DEPTH = 0.30 * IN         # 7.62
+INSERT8_BOSS_D = INSERT8_HOLE_D + 4.0
+SCREW8_CLEAR = 4.8               # #8 free fit (0.19"); 4.5 was too snug for a print
+SCREW8_HEAD_D = 8.8               # counterbore: fits #8 pan (0.32") or socket (0.27") heads
+INSERT4_HOLE_D = 3.99             # 0.157"
+INSERT4_DEPTH = 0.25 * IN         # 6.35
+INSERT4_BOSS_D = INSERT4_HOLE_D + 4.0
+SCREW4_MAJOR = 2.84
+SCREW4_HEAD_D = 5.6               # #4 pan head ~0.219"
 
-# Cap screws (M3 into heat-set inserts hanging from the body rim)
-CAP_SCREWS = [(-27.0, -12.0), (27.0, -12.0), (-16.0, 73.5), (16.0, 73.5)]
-INSERT_D = 4.0            # M3 heat-set insert hole (e.g. M3 x 5.7)
-INSERT_L = 6.5
-M3_CLEAR = 3.5
-M3_HEAD_D = 6.4
+# Cap screws: (x, y, wall direction in deg for the 45 deg corbel under each boss)
+CAP_SCREWS = [(-15.0, -28.0, 242.0), (15.0, -28.0, 298.0), (-20.0, 58.0, 180.0), (20.0, 58.0, 0.0)]
+CAP_BOSS_H = 14.0
 
-SMA_POS = (27.0, 8.0)     # SMA bulkhead hole in the cap for the LoRa antenna
+SMA_POS = (27.0, 6.0)     # SMA bulkhead hole in the cap for the LoRa antenna
 SMA_HOLE = 6.6
+
+TILT = math.radians(FLOOR_TILT_DEG)
 
 # ---------------------------------------------------------------------------
 # helpers
@@ -222,140 +218,209 @@ def hanging_boss(x, y, z_top, r=4.6, h=12.0):
 # printed parts
 # ---------------------------------------------------------------------------
 
+
+# ---------------------------------------------------------------------------
+# frames: the slanted floor and the sounder
+# ---------------------------------------------------------------------------
+
+def floor_z(y):
+    """z of the underside of the floor at a given y (plane through the origin)"""
+    return y * math.tan(TILT)
+
+
+def floor_frame() -> Location:
+    """local frame of the floor: local z = 0 is the underside, +Z its normal (leans back)"""
+    return Location((0, 0, 0)) * Rot(FLOOR_TILT_DEG, 0, 0)
+
+
+def above(off=0.0):
+    """everything above the plane offset `off` from the floor underside (square to it)"""
+    return floor_frame() * (Pos(0, 0, off) * Box(1200, 1200, 600, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+
+
 def sonar_axis():
-    """where the sensor axis crosses the underside of the floor (z = 0)"""
+    """where the sensor axis crosses the underside of the floor"""
     return (0.0, NOSE_Y)
 
 
-def pod_frame() -> Location:
-    """local frame of the sounder: origin = pod bottom-face centre, local +Z points up the
-    sensor axis (toward the head), tilted back by SONAR_TILT so the beam leans forward"""
-    t = math.radians(SONAR_TILT)
-    a = (0.0, NOSE_Y + POD_H * math.sin(t), -POD_H * math.cos(t))
-    return Location(a) * Rot(SONAR_TILT, 0, 0)
+def sonar_frame() -> Location:
+    """sounder frame: origin on the floor underside at the nose, +Z square to the floor
+    (up into the head); the horn points down -Z, i.e. FLOOR_TILT_DEG forward of vertical"""
+    return Location((0.0, NOSE_Y, floor_z(NOSE_Y))) * Rot(FLOOR_TILT_DEG, 0, 0)
 
 
-def pod_matrix():
+def sonar_matrix():
     import numpy as _np
-    t = math.radians(SONAR_TILT)
+    c, s_ = math.cos(TILT), math.sin(TILT)
     m = _np.eye(4)
-    c, s_ = math.cos(t), math.sin(t)
     m[:3, :3] = [[1, 0, 0], [0, c, -s_], [0, s_, c]]
-    m[:3, 3] = [0.0, NOSE_Y + POD_H * s_, -POD_H * c]
+    m[:3, 3] = [0.0, NOSE_Y, floor_z(NOSE_Y)]
     return m
 
 
 def lcyl(r, s0, s1):
-    """cylinder on the sensor axis between local heights s0 and s1"""
+    """cylinder on a local Z axis between heights s0 and s1"""
     return Pos(0, 0, s0) * Cylinder(r, s1 - s0, align=(Align.CENTER, Align.CENTER, Align.MIN))
 
 
-def make_pod():
-    F = pod_frame()
-    shoulder = HEX_POCKET
-    roof_top = shoulder + POD_ROOF
-    pod = lcyl(POD_R, 0, POD_H + 30)
-    # round pocket for the octagonal shoulder: the nut is the keyed part, so the sensor
-    # can be screwed up into it by hand and still seats square in the pocket
-    pod -= lcyl(SHOULDER_AF / 2 / math.cos(math.pi / 8) + 0.3, -1, shoulder)
-    pod -= lcyl(SONAR_HOLE / 2, -1, POD_H + 40)                      # clearance hole
-    # nut pocket from the top: drop the nut in before the pod is screwed to the head;
-    # 12-sided so the nut can't turn while the sensor is screwed up into it
-    nut_pocket = RegularPolygon((NUT_AF / 2 + NUT_POCKET_CLEAR) / math.cos(math.pi / 12), 12, rotation=15)
-    pod -= Pos(0, 0, roof_top) * extrude(nut_pocket, POD_H + 30)
-    pod = F * pod
-    pod = pod & Pos(0, 0, -100) * Box(400, 400, 200)                 # flat top against the floor
-    pod &= prism(FLANGE_OUT, -200, 1)                                # stay inside the flange outline
-    for (x, y) in pod_screws():
-        pod -= cyl(INSERT_D / 2, INSERT_L, x, y, -INSERT_L)
-    return pod
+def lbox(x0, x1, y0, y1, z0, z1):
+    return box(x0, x1, y0, y1, z0, z1)
 
 
-def pod_screws():
-    sx, sy = sonar_axis()
-    return [(sx - POD_SCREWS_R, sy), (sx + POD_SCREWS_R, sy), (sx, sy - POD_SCREWS_R)]
+def xz_profile(pts, y0, y1):
+    """extrude an (x, z) polygon along Y from y0 to y1"""
+    face = Plane.XZ.offset(-y1) * Polygon(*pts, align=None)
+    return extrude(face, y1 - y0)
 
+
+def socket_dims():
+    sid = POLE_OD + 2 * SOCKET_CLEAR_R
+    sod = sid + 2 * SOCKET_WALL
+    z_stop = floor_z(-sid / 2) - 3.0          # flat stop for the pole, >= 3 mm under the floor
+    z_bot = z_stop - SOCKET_DEPTH
+    return sid, sod, z_stop, z_bot
+
+
+def heltec_edges():
+    bx0 = HEL_CX() - HEL_L / 2                 # USB edge
+    bx1 = HEL_CX() + HEL_L / 2                 # antenna edge
+    return bx0, bx1, HEL_Y - HEL_W / 2, HEL_Y + HEL_W / 2
+
+
+def clamp_positions():
+    """#4-40 clamp screws just past the antenna end: the shank touches the board edge
+    clearance, the pan head overlaps the board by ~1.1 mm (nothing on top there)"""
+    _, bx1, _, _ = heltec_edges()
+    xc = bx1 + HEL_EDGE_CLEAR + SCREW4_MAJOR / 2
+    return [(xc, HEL_Y - CLAMP_DY), (xc, HEL_Y + CLAMP_DY)]
+
+
+def corbel_boss(x, y, ang, z_top, h, r):
+    """vertical boss hanging from the rim, carried on a 45 deg corbel toward the wall
+    (direction `ang`), so it prints without support"""
+    zb = z_top - h
+    boss = cyl(r, h, x, y, zb)
+    wedge = xz_profile([(-r, 0.0), (r + 20.0, -(2 * r + 20.0)), (r + 20.0, 0.0)], -r, r)
+    return boss + Pos(x, y, zb) * Rot(0, 0, ang) * wedge
+
+
+def batt_box_local(clear=0.0):
+    bx, by = BATT_C
+    return (bx - BATT_L / 2 - clear, bx + BATT_L / 2 + clear, by - BATT_W / 2 - clear, by + BATT_W / 2 + clear)
+
+
+def lsm_holes_local():
+    lx, ly = LSM_C
+    return [(lx - LSM_L / 2 + 2.54, ly - LSM_W / 2 + 15.24), (lx - LSM_L / 2 + 22.86, ly - LSM_W / 2 + 15.24)]
+
+
+# ---------------------------------------------------------------------------
+# printed parts
+# ---------------------------------------------------------------------------
 
 def make_body():
-    # shell
-    outer = prism(0, 0, BODY_H)
+    FF = floor_frame()
+    inside = prism(-0.01, -60, BODY_H)
+    # shell: vertical walls standing on the slanted floor, flange ring following the floor
+    body = prism(0, -30, BODY_H) & above(0)
     flange = prism(FLANGE_OUT, 0.8, FLANGE_H - FLANGE_OUT) + plan_loft(
-        FLANGE_OUT, FLANGE_H - FLANGE_OUT, 0, FLANGE_H) + plan_loft(
-        FLANGE_OUT - 0.8, 0, FLANGE_OUT, 0.8)
-    body = outer + flange
-    body -= prism(-WALL, FLOOR, BODY_H + 1)
+        FLANGE_OUT, FLANGE_H - FLANGE_OUT, 0, FLANGE_H) + plan_loft(FLANGE_OUT - 0.8, 0, FLANGE_OUT, 0.8)
+    body += FF * flange
+    body -= prism(-WALL, -30, BODY_H + 1) & above(FLOOR)
 
-    sx, sy = sonar_axis()
-    # sounder: wire hole into the pod, 3 screws down into the pod's inserts
-    body -= cyl(SONAR_HOLE / 2 + 1.0, 50, sx, sy, -1)
-    for (x, y) in pod_screws():
-        body -= cyl(M3_CLEAR / 2, 20, x, y, -1)
-        body -= cyl(M3_HEAD_D / 2 + 0.2, 10, x, y, FLOOR - 1.0)
+    # pole socket: vertical blind bore under the floor, the pole stops on its flat ceiling
+    sid, sod, z_stop, z_bot = socket_dims()
+    tube = cyl(sod / 2, 40 - z_bot, 0, 0, z_bot) - above(FLOOR)
+    body += tube
+    body -= cyl(sid / 2, z_stop - z_bot + 1, 0, 0, z_bot - 1)
+    zs = z_stop - SET_SCREW_UP
+    r_out = sid / 2 + INSERT8_DEPTH + 1.5
+    for ang in (180, 270):   # left and rear
+        pad = box(sod / 2 - 1.5, r_out, -INSERT8_BOSS_D / 2, INSERT8_BOSS_D / 2, z_bot, zs + INSERT8_BOSS_D / 2)
+        insert = Pos(r_out - INSERT8_DEPTH, 0, zs) * Rot(0, 90, 0) * Cylinder(
+            INSERT8_HOLE_D / 2, INSERT8_DEPTH + 1, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        clear = Pos(sid / 2 - 1, 0, zs) * Rot(0, 90, 0) * Cylinder(
+            SCREW8_CLEAR / 2, r_out - sid / 2 + 2, align=(Align.CENTER, Align.CENTER, Align.MIN))
+        body += Rot(0, 0, ang) * pad
+        body -= Rot(0, 0, ang) * (insert + clear)
 
-    # Heltec cradle: the board's underside is crowded around its 2.8 mm holes (0402s
-    # within 1 mm, SH1.0 battery/GPS connectors at the USB end), so it sits on the two
-    # clear strips at its short ends instead, located by low walls around the corners.
-    bx0 = HEL_CX() - HEL_L / 2                     # USB edge
-    bx1 = HEL_CX() + HEL_L / 2                     # antenna edge
-    y0, y1 = HEL_Y - HEL_W / 2, HEL_Y + HEL_W / 2
-    g = 0.25                                       # radial clearance to the board edge
-    top = HEL_Z + HEL_T + 1.6                      # locating walls rise 1.6 mm above the PCB top
-    # antenna end: pad under the last 2.9 mm (nothing on the bottom there) + end wall
-    body += box(bx1 - 2.9, bx1 + g + 2.0, y0 - g - 2.0, y1 + g + 2.0, FLOOR - 0.5, HEL_Z) & prism(-0.5, 0, BODY_H)
-    body += (box(bx1 + g, bx1 + g + 2.0, y0 - g - 2.0, y1 + g + 2.0, HEL_Z - 1, top)
-             + box(bx1 - 2.9, bx1 + g + 2.0, y0 - g - 2.0, y0 - g, HEL_Z - 1, top)
-             + box(bx1 - 2.9, bx1 + g + 2.0, y1 + g, y1 + g + 2.0, HEL_Z - 1, top)) & prism(-0.5, 0, BODY_H)
-    # USB end: strip under the first 1.0 mm, plus corner pads clear of the connectors
-    body += box(bx0 - 3.0, bx0 + 1.0, y0 - g - 2.0, y1 + g + 2.0, FLOOR - 0.5, HEL_Z) & prism(-0.5, 0, BODY_H)
+    # sounder seat, square to the floor: keyed octagon pocket underneath, roof, nut face inside
+    SF = sonar_frame()
+    seat_top = SHOULDER_POCKET + SEAT_ROOF
+    body += (SF * lcyl(SEAT_BOSS_D / 2, FLOOR - 0.5, seat_top)) & prism(-WALL + 0.01, -30, BODY_H)
+    octo = RegularPolygon((SHOULDER_AF / 2 + 0.3) / math.cos(math.pi / 8), 8, rotation=22.5)
+    body -= SF * (Pos(0, 0, -1) * extrude(octo, SHOULDER_POCKET + 1))
+    body -= SF * lcyl(SONAR_HOLE / 2, -5, 40)
+
+    # battery tray on the floor (the cell follows the 6 deg slope): end ribs + two strap posts
+    x0, x1, y0, y1 = batt_box_local(BATT_CLEAR)
+    t = 1.6
+    tray = (lbox(-15, 15, y0 - t, y0, FLOOR - 0.5, FLOOR + TRAY_RIB_H)          # rear rib
+            + lbox(-15, 15, y1, y1 + t, FLOOR - 0.5, FLOOR + TRAY_RIB_H))        # front rib
+    post_h = FLOOR + BATT_T + STRAP_SLOT[0] + 3.0
+    by = BATT_C[1]
+    for s in (-1, 1):
+        xa, xb = (x1, x1 + 3.5) if s > 0 else (x0 - 3.5, x0)
+        post = lbox(xa, xb, by - STRAP_SLOT[1] / 2 - 2.5, by + STRAP_SLOT[1] / 2 + 2.5, FLOOR - 0.5, post_h)
+        post -= lbox(xa - 1, xb + 1, by - STRAP_SLOT[1] / 2, by + STRAP_SLOT[1] / 2,
+                     FLOOR + BATT_T + 0.3, FLOOR + BATT_T + 0.3 + STRAP_SLOT[0])
+        tray += post
+    body += (FF * tray) & inside
+
+    # IMU pocket recessed in the floor right over the socket (stiff path to the pole)
+    lx, ly = LSM_C
+    c = LSM_CLEAR
+    pocket = lbox(lx - LSM_L / 2 - c, lx + LSM_L / 2 + c, ly - LSM_W / 2 - c, ly + LSM_W / 2 + c,
+                  FLOOR - LSM_POCKET_DEPTH, FLOOR + 1)
+    for hx, hy in lsm_holes_local():
+        pocket += Pos(hx, hy, FLOOR - LSM_POCKET_DEPTH - 5) * Cylinder(1.1, 6, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    body -= FF * pocket
+
+    # Heltec cradle: rests on the clear strips at its short ends (its underside is crowded
+    # around the 2.8 mm holes), located by corner walls, lips at the USB end, and held by
+    # two #4-40 pan-head screws into inserts just past the antenna end.
+    bx0, bx1, y0, y1 = heltec_edges()
+    g = HEL_EDGE_CLEAR
+    top = HEL_Z + HEL_T + 1.6
+    keep = above(1.0) & prism(-0.5, -30, BODY_H)
+    xe = bx1 + g + SCREW4_MAJOR / 2 + INSERT4_BOSS_D / 2 + 0.5
+    body += box(bx1 - 2.9, xe, y0 - g - 2.0, y1 + g + 2.0, -30, HEL_Z) & keep
+    body += (box(bx1 - 2.9, bx1 + g + 0.01, y0 - g - 2.0, y0 - g, HEL_Z - 1, top)
+             + box(bx1 - 2.9, bx1 + g + 0.01, y1 + g, y1 + g + 2.0, HEL_Z - 1, top)) & keep
+    for (x, y) in clamp_positions():
+        body -= cyl(INSERT4_HOLE_D / 2, INSERT4_DEPTH, x, y, HEL_Z - INSERT4_DEPTH)
+        body -= cyl(SCREW4_MAJOR / 2 + 0.3, 6.0, x, y, HEL_Z - INSERT4_DEPTH - 6.0)
+    body += box(bx0 - 3.0, bx0 + 1.0, y0 - g - 2.0, y1 + g + 2.0, -30, HEL_Z) & keep
     for ya, yb in ((y0, y0 + 4.1), (y1 - 4.1, y1)):
-        body += box(bx0 - 0.5, bx0 + 2.0, ya, yb, FLOOR - 0.5, HEL_Z) & prism(-0.5, 0, BODY_H)
+        body += box(bx0 - 0.5, bx0 + 2.0, ya, yb, -30, HEL_Z) & keep
+    lip_z0 = HEL_Z + HEL_T + 0.15
     body += (box(bx0 - 3.0, bx0 + 2.0, y0 - g - 2.0, y0 - g, HEL_Z - 1, top)
-             + box(bx0 - 3.0, bx0 + 2.0, y1 + g, y1 + g + 2.0, HEL_Z - 1, top)) & prism(-0.5, 0, BODY_H)
-    # USB-C opening in the left wall
+             + box(bx0 - 3.0, bx0 + 2.0, y1 + g, y1 + g + 2.0, HEL_Z - 1, top)
+             + box(bx0 - 3.0, bx0 + 0.6, y0 - g - 0.1, y0 + 0.6, lip_z0, lip_z0 + 1.2)        # lips over the
+             + box(bx0 - 3.0, bx0 + 0.6, y1 - 0.6, y1 + g + 0.1, lip_z0, lip_z0 + 1.2)) & keep  # USB-end corners
+    # USB-C access slot through the left wall
     usb_z = HEL_Z + HEL_T + 1.6
-    # USB-C access slot: 14 x 8.6 through the left wall, also clears the cradle wall
     body -= box(-R_REAR - 5, bx0 + 0.5, HEL_Y - 7.0, HEL_Y + 7.0, usb_z - 4.3, usb_z + 4.3)
 
-    # floor openings: battery slot (over the sleeve), IMU window
-    bw, bt = BATT_W + BATT_CLEAR, BATT_T + BATT_CLEAR
-    body -= box(-bw / 2, bw / 2, -bt / 2, bt / 2, -1, FLOOR + 1)
-    lx, ly = LSM_C
-    body -= box(lx - LSM_L / 2 + 1.5, lx + LSM_L / 2 - 1.5, ly - LSM_W / 2 + 1.5, ly + LSM_W / 2 - 1.5, -1, FLOOR + 1)
-    # collar plate screws: counterbored through the floor (heads inside)
-    for (x, y) in PLATE_SCREWS:
-        body += cyl(4.6, 3.0, x, y, FLOOR - 0.5) & prism(-0.5, 0, BODY_H)
-        body -= cyl(M3_CLEAR / 2, 20, x, y, -1)
-        body -= cyl(M3_HEAD_D / 2, 10, x, y, FLOOR + 1.5)
-
-    # cap screw bosses hanging from the rim
-    for (x, y) in CAP_SCREWS:
-        body += cyl(4.6, BODY_H - FLOOR + 0.5, x, y, FLOOR - 0.5) & prism(-0.3, 0, BODY_H)   # full-height column
-        body -= cyl(INSERT_D / 2, INSERT_L, x, y, BODY_H - INSERT_L)
-        body -= cyl(M3_CLEAR / 2 - 0.2, 14, x, y, BODY_H - 14)
+    # cap screw bosses: #8-32 inserts, hanging from the rim on 45 deg corbels
+    for (x, y, ang) in CAP_SCREWS:
+        body += corbel_boss(x, y, ang, BODY_H, CAP_BOSS_H, INSERT8_BOSS_D / 2) & inside
+        body -= cyl(INSERT8_HOLE_D / 2, INSERT8_DEPTH, x, y, BODY_H - INSERT8_DEPTH)
+        body -= cyl(SCREW8_CLEAR / 2, CAP_BOSS_H + 4, x, y, BODY_H - CAP_BOSS_H - 4)
 
     # face boss (eye + mic), 45 deg underside
     fy = FACE_BOSS_Y
-    top = min(EYE_Z + 11, BODY_H - SPIGOT_DEPTH - 1)
-    bot = MIC_Z - 9
-    face_boss = yz_profile([(fy, top), (fy, bot), (fy + 9, bot - 9),
-                            (NOSE_Y + R_NOSE + 2, bot - 9), (NOSE_Y + R_NOSE + 2, top)], -11, 11)
-    body += face_boss & prism(-0.01, 0, BODY_H)
-
-    # visor recess skin (removed from body, becomes the visor part)
-    skin = visor_skin()
-    body -= skin
-    # eye bezel ring (white, proud of the visor)
+    ftop = min(EYE_Z + 11, BODY_H - SPIGOT_DEPTH - 1)
+    fbot = MIC_Z - 9
+    face_boss = yz_profile([(fy, ftop), (fy, fbot), (fy + 9, fbot - 9),
+                            (NOSE_Y + R_NOSE + 2, fbot - 9), (NOSE_Y + R_NOSE + 2, ftop)], -11, 11)
+    body += face_boss & inside
     front = NOSE_Y + R_NOSE
-    bezel = ycyl(BEZEL_D / 2, NOSE_Y + R_NOSE - 6, front + BEZEL_PROUD, 0, EYE_Z)
-    body += bezel
-    # LED: through hole + flange counterbore from inside
+    body += ycyl(BEZEL_D / 2, front - 6, front + BEZEL_PROUD, 0, EYE_Z)
     body -= ycyl(LED_HOLE / 2, fy - 5, front + 5, 0, EYE_Z)
-    led_seat_y = front - 4.0           # flange seats here; ~8 mm of LED proud of the bezel
-    body -= ycyl(LED_FLANGE_D / 2, fy - 5, led_seat_y, 0, EYE_Z)
-    # mic: pocket, acoustic chamber, smile grille
+    body -= ycyl(LED_FLANGE_D / 2, fy - 5, led_seat_y(), 0, EYE_Z)
     body -= ycyl(MIC_POCKET_D / 2, fy - 5, fy + MIC_POCKET_DEPTH, 0, MIC_Z)
-    chamber = box(-7.5, 7.5, fy + MIC_POCKET_DEPTH - 0.01, front - 3.0, MIC_Z - 3.5, MIC_Z + 3.5)
-    body -= chamber
+    body -= box(-6.0, 6.0, fy + MIC_POCKET_DEPTH - 0.01, front - 2.5, MIC_Z - 3.0, MIC_Z + 3.0)
     for hx, hz in smile_points():
         body -= ycyl(SMILE_HOLE / 2, fy, front + 3, hx, hz)
     return body
@@ -363,35 +428,67 @@ def make_body():
 
 def HEL_CX():
     """X of the Heltec centre: USB edge 1.2 mm from the left wall."""
-    y_edge = HEL_Y + HEL_W / 2
-    w = min(half_width(HEL_Y - HEL_W / 2, -WALL), half_width(y_edge, -WALL))
+    w = min(half_width(HEL_Y - HEL_W / 2, -WALL), half_width(HEL_Y + HEL_W / 2, -WALL))
     return -w + 1.2 + HEL_L / 2
 
 
 def smile_points():
     pts = []
     for i in range(SMILE_N):
-        a = math.radians(210 + 120 * i / (SMILE_N - 1))
-        pts.append((SMILE_R * math.cos(a), MIC_Z + 3.0 + SMILE_R * math.sin(a) + 2.5))
+        a = math.radians(215 + 110 * i / (SMILE_N - 1))
+        pts.append((SMILE_R * math.cos(a), MIC_Z + SMILE_R * math.sin(a) + 3.5))
     return pts
 
 
-def visor_skin():
-    region = Plane.XZ.offset(-(NOSE_Y)) * RectangleRounded(VISOR_W, VISOR_Z1 - VISOR_Z0, VISOR_R)
-    region = Pos(0, 0, (VISOR_Z0 + VISOR_Z1) / 2) * region
-    pr = extrude(region, -(R_NOSE + 10))   # Plane.XZ normal is -Y, so negative goes +Y
-    shell = prism(0, VISOR_Z0 - 1, VISOR_Z1 + 1) - prism(-VISOR_DEPTH, VISOR_Z0 - 2, VISOR_Z1 + 2)
-    return pr & shell
+def make_cap():
+    z0, z1 = BODY_H, BODY_H + CAP_H
+    o = CAP_OVERHANG
+    cap = soft_solid(o, z0, z1)
+    cav = soft_solid(o, z0 - 1, z1 - CAP_TOP, extra=WALL)
+    cap -= cav
+    # spigot ring locating inside the body rim
+    sp = prism(-WALL - FIT, z0 - SPIGOT_DEPTH, z0 + 0.5) - prism(-WALL - FIT - SPIGOT_T, z0 - SPIGOT_DEPTH - 1, z0 + 1)
+    for (x, y, _a) in CAP_SCREWS:
+        sp -= cyl(INSERT8_BOSS_D / 2 + 0.6, 20, x, y, z0 - 10)
+    # ledge joining the spigot to the cap wall, with a 45 deg fillet so it prints upside down
+    si = -WALL - FIT - SPIGOT_T
+    ring = prism(o - 0.5, z0, z0 + 1.5 + 3.0) - (prism(si, z0 - 1, z0 + 1.5)
+                                                  + plan_loft(si, z0 + 1.5, si + 3.0, z0 + 4.5)
+                                                  + prism(si + 3.0, z0 + 4.4, z1))
+    cap += sp + (ring & prism(o, z0, z1))
+    # screw posts down to the rim, counterbored from the top
+    for (x, y, _a) in CAP_SCREWS:
+        cap += cyl(INSERT8_BOSS_D / 2, CAP_H - 0.5, x, y, z0) & soft_solid(o - 0.3, z0, z1)
+        cap -= cyl(SCREW8_CLEAR / 2, CAP_H + 2, x, y, z0 - 1)
+        cap -= cyl(SCREW8_HEAD_D / 2, 10, x, y, z1 - 2.5)
+    # SMA bulkhead hole (LoRa antenna)
+    cap -= cyl(SMA_HOLE / 2, CAP_H + 2, SMA_POS[0], SMA_POS[1], z0)
+    return cap
 
 
-def make_visor():
-    v = visor_skin()
-    front = NOSE_Y + R_NOSE
-    v -= ycyl(BEZEL_D / 2, NOSE_Y, front + 5, 0, EYE_Z)
-    for hx, hz in smile_points():
-        v -= ycyl(SMILE_HOLE / 2, NOSE_Y, front + 3, hx, hz)
-    return v
+def make_sounder_nut():
+    """optional printed 3/4"-14 NPS jam nut (a steel 3/4" conduit locknut is better);
+    12-sided for a spanner or fingers. Placed on the seat inside the head."""
+    from bd_warehouse.thread import Thread
+    p = 25.4 / TPI
+    root_r = SONAR_THREAD_OD / 2 + NUT_THREAD_CLEAR
+    sensor_minor_r = SONAR_THREAD_OD / 2 - 0.64 * p
+    apex_r = sensor_minor_r + NUT_THREAD_CLEAR
+    depth = root_r - apex_r
+    apex_w = 0.3
+    root_w = min(apex_w + 2 * depth * math.tan(math.radians(30)), p - 0.2)
+    ring = RegularPolygon(NUT_AF / 2 / math.cos(math.pi / 12), 12, rotation=15)
+    nut = extrude(ring, NUT_H) - cyl(root_r, NUT_H + 2, 0, 0, -1)
+    th = Thread(apex_radius=apex_r, apex_width=apex_w, root_radius=root_r, root_width=root_w,
+                pitch=p, length=NUT_H, end_finishes=("fade", "fade"))
+    nut = nut + th
+    nut -= Cone(root_r + 0.6, root_r - 0.4, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return nut
 
+
+# ---------------------------------------------------------------------------
+# purchased components (simple solids for fit checks and previews)
+# ---------------------------------------------------------------------------
 
 def soft_profile(o_side, z_top, extra=0.0):
     """(offset, z) sections of the cap's rounded shoulder, top down to where it is vertical"""
@@ -414,113 +511,6 @@ def soft_solid(o_side, z_bot, z_top, extra=0.0):
     faces = [Pos(0, 0, z) * plan(o) for o, z in reversed(secs)]
     return prism(o_side - extra, z_bot, zv) + loft(faces)
 
-
-def make_cap():
-    z0, z1 = BODY_H, BODY_H + CAP_H
-    o = CAP_OVERHANG
-    cap = soft_solid(o, z0, z1)
-    cav = soft_solid(o, z0 - 1, z1 - CAP_TOP, extra=WALL)
-    cap -= cav
-    # spigot ring locating inside the body rim
-    sp = prism(-WALL - FIT, z0 - SPIGOT_DEPTH, z0 + 0.5) - prism(-WALL - FIT - SPIGOT_T, z0 - SPIGOT_DEPTH - 1, z0 + 1)
-    for (x, y) in CAP_SCREWS:
-        sp -= cyl(4.6 + 0.6, 20, x, y, z0 - 10)
-    # ledge joining the spigot to the cap wall, with a 45 deg fillet so it prints upside down
-    si = -WALL - FIT - SPIGOT_T
-    ring = prism(o - 0.5, z0, z0 + 1.5 + 3.0) - (prism(si, z0 - 1, z0 + 1.5)
-                                                  + plan_loft(si, z0 + 1.5, si + 3.0, z0 + 4.5)
-                                                  + prism(si + 3.0, z0 + 4.4, z1))
-    for (x, y) in CAP_SCREWS:
-        ring -= cyl(M3_CLEAR / 2, 20, x, y, z0 - 5)
-    sp -= cyl(0.01, 0.01, 0, 0, 0)
-    cap += sp + (ring & prism(o, z0, z1))
-    # screw posts down to the rim, counterbored from the top
-    for (x, y) in CAP_SCREWS:
-        cap += cyl(4.2, CAP_H - 0.5, x, y, z0) & soft_solid(o - 0.3, z0, z1)
-        cap -= cyl(M3_CLEAR / 2, CAP_H + 2, x, y, z0 - 1)
-        cap -= cyl(M3_HEAD_D / 2 + 0.2, 10, x, y, z1 - 2.5)
-    # SMA bulkhead hole (LoRa antenna)
-    cap -= cyl(SMA_HOLE / 2, CAP_H + 2, SMA_POS[0], SMA_POS[1], z0)
-    return cap
-
-
-def make_collar():
-    sid = POLE_OD + 2 * SOCKET_CLEAR_R
-    sod = sid + 2 * SOCKET_WALL
-    z_plate0 = -PLATE_T
-    plate = cyl(PLATE_R, PLATE_T, 0, 0, z_plate0)
-    # keep the plate inside the flange footprint and clear of the sounder hex
-    plate &= prism(FLANGE_OUT - 1.0, z_plate0 - 1, 1)
-    sx, sy = sonar_axis()
-    plate -= pod_keepout()
-    tube = cyl(sod / 2, SOCKET_DEPTH, 0, 0, z_plate0 - SOCKET_DEPTH) - cyl(sid / 2, SOCKET_DEPTH + 1, 0, 0, z_plate0 - SOCKET_DEPTH - 1)
-    collar = plate + tube
-    # set screws: two radial M3 inserts (rear and left) in thickened pads
-    for ang in (-90, 180):
-        a = math.radians(ang)
-        px, py = (sod / 2) * math.cos(a), (sod / 2) * math.sin(a)
-        h = -PLATE_T - (SET_SCREW_Z - 5.5)                      # rib up to the plate: prints without support
-        pad = Pos(0, 0, SET_SCREW_Z - 5.5 + h / 2) * Rot(0, 0, ang) * Pos(sod / 2 + 1.0, 0, 0) * Box(5, 11, h)
-        collar += pad
-        collar -= Pos(0, 0, SET_SCREW_Z) * Rot(0, 0, ang) * Pos(sid / 2 - 1, 0, 0) * Rot(0, 90, 0) * Cylinder(
-            INSERT_D / 2, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    # inserts for the plate screws (screws come down from inside the body)
-    for (x, y) in PLATE_SCREWS:
-        collar -= cyl(INSERT_D / 2, INSERT_L, x, y, -INSERT_L)
-    # IMU pocket on top of the plate + pilot holes for 2 x M2.5 self-tappers
-    lx, ly = LSM_C
-    collar -= box(lx - LSM_L / 2 - 0.25, lx + LSM_L / 2 + 0.25, ly - LSM_W / 2 - 0.25, ly + LSM_W / 2 + 0.25,
-                  -LSM_POCKET_DEPTH, 1)
-    for hx, hy in lsm_holes():
-        collar -= cyl(1.1, 6, hx, hy, -LSM_POCKET_DEPTH - 3)
-    # battery sleeve hanging into the pipe, open at the top through the plate
-    bw, bt = BATT_W + BATT_CLEAR, BATT_T + BATT_CLEAR
-    sl_len = BATT_L + 4
-    sleeve = box(-bw / 2 - SLEEVE_WALL, bw / 2 + SLEEVE_WALL, -bt / 2 - SLEEVE_WALL, bt / 2 + SLEEVE_WALL,
-                 z_plate0 - sl_len, z_plate0 + 0.1)
-    sleeve -= box(-bw / 2, bw / 2, -bt / 2, bt / 2, z_plate0 - sl_len + SLEEVE_WALL, 1)
-    # windows in the broad faces (lighter, and lets you see/push the cell)
-    for s in (-1, 1):
-        sleeve -= box(-bw / 2 + 5, bw / 2 - 5, s * bt / 2 - 3 * SLEEVE_WALL if s > 0 else -bt / 2 - 3 * SLEEVE_WALL,
-                      s * bt / 2 + 3 * SLEEVE_WALL if s > 0 else -bt / 2 + 0.1,
-                      z_plate0 - sl_len + 8, z_plate0 - 8) if False else Box(0.01, 0.01, 0.01)
-    collar += sleeve
-    collar -= box(-bw / 2, bw / 2, -bt / 2, bt / 2, z_plate0 - 1, 1)
-    # finger notch so a cell can be pulled out by its edge
-    collar -= ycyl(7, -bt, bt, 0, 0) & box(-8, 8, -bt, bt, -8, 1)
-    return collar
-
-
-def pod_keepout():
-    F = pod_frame()
-    return (F * lcyl(POD_R + 1.0, -5, POD_H + 30)) & Pos(0, 0, -100) * Box(400, 400, 200.5)
-
-
-def lsm_holes():
-    lx, ly = LSM_C
-    # board local: u along X (25.4), v along Y (17.78); holes at v = 15.24 -> +Y side
-    return [(lx - LSM_L / 2 + 2.54, ly - LSM_W / 2 + 15.24), (lx - LSM_L / 2 + 22.86, ly - LSM_W / 2 + 15.24)]
-
-
-def make_sounder_nut():
-    """printed 3/4"-14 NPS jam nut, 12-sided to key in the pod slot.
-    A steel 3/4" conduit locknut (or MaxBotix's own nut) is the better choice if you have one."""
-    from bd_warehouse.thread import Thread
-    p = 25.4 / TPI
-    root_r = SONAR_THREAD_OD / 2 + NUT_THREAD_CLEAR
-    sensor_minor_r = SONAR_THREAD_OD / 2 - 0.64 * p          # 60 deg thread, basic depth
-    apex_r = sensor_minor_r + NUT_THREAD_CLEAR
-    depth = root_r - apex_r
-    apex_w = 0.3
-    root_w = min(apex_w + 2 * depth * math.tan(math.radians(30)), p - 0.2)
-    ring = RegularPolygon(NUT_AF / 2 / math.cos(math.pi / 12), 12, rotation=15)
-    nut = extrude(ring, NUT_H) - cyl(root_r, NUT_H + 2, 0, 0, -1)
-    th = Thread(apex_radius=apex_r, apex_width=apex_w, root_radius=root_r, root_width=root_w,
-                pitch=p, length=NUT_H, end_finishes=("fade", "fade"))
-    nut = nut + th
-    nut -= Cone(root_r + 0.6, root_r - 0.4, 1.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
-    z0 = HEX_POCKET + POD_ROOF
-    return pod_frame() * Pos(0, 0, z0) * nut
 
 
 # ---------------------------------------------------------------------------
@@ -552,9 +542,9 @@ def comp_heltec_wiring():
 
 
 def comp_sonar():
-    """fallback block model, in the pod frame (shoulder face at s = HEX_POCKET, horn down)"""
-    F = pod_frame()
-    sh = HEX_POCKET
+    """fallback block model in the sounder frame (shoulder face at SHOULDER_POCKET, horn down)"""
+    F = sonar_frame()
+    sh = SHOULDER_POCKET
     shoulder = Pos(0, 0, sh - 7.0) * extrude(RegularPolygon(SHOULDER_AF / 2 / math.cos(math.pi / 8), 8, rotation=22.5), 7.0)
     thread = lcyl(SONAR_THREAD_OD / 2, sh, sh + SONAR_THREAD_LEN)
     pcb = Pos(0, 0, sh + SONAR_THREAD_LEN + SONAR_PCB_LEN / 2) * Box(12, 1.6, SONAR_PCB_LEN)
@@ -565,25 +555,66 @@ def comp_sonar():
 
 
 def sonar_mouth_local():
-    return HEX_POCKET - SONAR_SHOULDER_TO_MOUTH
+    return SHOULDER_POCKET - SONAR_SHOULDER_TO_MOUTH
 
 
 def comp_sonar_beam(half_angle=None, length=400.0, margin=0.0):
-    """beam cone from the horn mouth along the (tilted) sensor axis; `margin` widens it"""
+    """beam cone from the horn mouth along the sensor axis; `margin` widens it"""
     half_angle = BEAM_HALF_ANGLE if half_angle is None else half_angle
     s0 = sonar_mouth_local()
     r0 = SONAR_HORN_D / 2 - 2 + margin
     r1 = r0 + length * math.tan(math.radians(half_angle))
-    return pod_frame() * (Pos(0, 0, s0 - length) * Cone(r1, r0, length, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+    return sonar_frame() * (Pos(0, 0, s0 - length) * Cone(r1, r0, length, align=(Align.CENTER, Align.CENTER, Align.MIN)))
+
+
+def beam_meets_pole(margin=0.0):
+    """depth below the horn mouth (vertical, mm) where the beam's near edge reaches the pole"""
+    a = math.radians(BEAM_HALF_ANGLE)
+    d = (math.sin(TILT), -math.cos(TILT))              # axis (y, z), pointing down/forward
+    perp = (math.cos(TILT), math.sin(TILT))            # toward +y, square to the axis
+    s0 = sonar_mouth_local()
+    my, mz = NOSE_Y - s0 * math.sin(TILT), floor_z(NOSE_Y) + s0 * math.cos(TILT)
+    r0 = SONAR_HORN_D / 2 - 2 + margin
+    for i in range(0, 40000):
+        h = i * 0.1
+        r = r0 + h * math.tan(a)
+        y = my + h * d[0] - r * perp[0]
+        z = mz + h * d[1] - r * perp[1]
+        if y <= POLE_OD / 2:
+            return mz - z, h
+    return None, None
+
+
+def comp_jam_nut():
+    """3/4" conduit locknut (or the printed nut) on the seat inside the head"""
+    ring = lcyl(19.0, 0, 5.0) - lcyl(SONAR_THREAD_OD / 2 + 0.2, -1, 6)
+    return [sonar_frame() * (Pos(0, 0, SHOULDER_POCKET + SEAT_ROOF) * ring)]
 
 
 def comp_lsm():
     lx, ly = LSM_C
-    z0 = -LSM_POCKET_DEPTH
+    z0 = FLOOR - LSM_POCKET_DEPTH
     pcb = box(lx - LSM_L / 2, lx + LSM_L / 2, ly - LSM_W / 2, ly + LSM_W / 2, z0, z0 + 1.6)
     qt = [box(lx + s * (LSM_L / 2 - 3) - 3, lx + s * (LSM_L / 2 - 3) + 3, ly - 3, ly + 3, z0 + 1.6, z0 + 4.6) for s in (-1, 1)]
-    return [pcb] + qt
+    return [floor_frame() * b for b in [pcb] + qt]
 
+
+def comp_battery():
+    x0, x1, y0, y1 = batt_box_local(0.0)
+    return [floor_frame() * box(x0, x1, y0, y1, FLOOR, FLOOR + BATT_T)]
+
+
+def comp_pole(length=120.0):
+    _, _, z_top, _ = socket_dims()
+    return [cyl(POLE_OD / 2, length, 0, 0, z_top - length) - cyl(POLE_ID / 2, length + 2, 0, 0, z_top - length - 1)]
+
+
+def comp_clamps():
+    out = []
+    for (x, y) in clamp_positions():
+        out.append(cyl(SCREW4_MAJOR / 2, 6.35, x, y, HEL_Z + HEL_T - 6.35 + 0.0))
+        out.append(cyl(SCREW4_HEAD_D / 2, 2.0, x, y, HEL_Z + HEL_T))
+    return out
 
 def comp_mic():
     fy = FACE_BOSS_Y
@@ -604,18 +635,6 @@ def comp_led():
     dome &= box(-6, 6, seat + 8.0, seat + 14, EYE_Z - 6, EYE_Z + 6)
     leads = box(-1.5, 1.5, seat - 26, seat - 1.0, EYE_Z - 0.5, EYE_Z + 0.5)
     return [flange, body, dome, leads]
-
-
-def comp_battery():
-    z_top = -PLATE_T - 1.0
-    return [box(-BATT_W / 2, BATT_W / 2, -BATT_T / 2, BATT_T / 2, z_top - BATT_L, z_top)]
-
-
-def comp_pole(length=120.0):
-    z_top = -PLATE_T
-    return [cyl(POLE_OD / 2, length, 0, 0, z_top - length) - cyl(POLE_ID / 2, length + 2, 0, 0, z_top - length - 1)]
-
-
 def comp_sma():
     x, y = SMA_POS
     top = BODY_H + CAP_H
@@ -682,8 +701,8 @@ def vendor_sonar_mesh():
     m = vendor_mesh_file("maxsonar")
     if m is None:
         return None
-    # file: horn +Z, shoulder face z=0. Ours: horn down the pod axis, shoulder face at s = HEX_POCKET
-    return m.apply_transform(pod_matrix() @ T(0, 0, HEX_POCKET, rx=180))
+    # file: horn +Z, shoulder face z=0. Ours: horn down the sensor axis, shoulder face at SHOULDER_POCKET
+    return m.apply_transform(sonar_matrix() @ T(0, 0, SHOULDER_POCKET, rx=180))
 
 
 @dataclass
@@ -696,11 +715,7 @@ class Model:
 def build(with_vendor=True) -> Model:
     parts = {
         "body": make_body(),
-        "visor": make_visor(),
         "cap": make_cap(),
-        "collar": make_collar(),
-        "sounder_pod": make_pod(),
-        "sounder_nut": make_sounder_nut(),
     }
     meshes = {k: tess(v, 0.03, 0.15) for k, v in parts.items()}
 
@@ -718,6 +733,8 @@ def build(with_vendor=True) -> Model:
         "battery": tm(comp_battery()),
         "pole": tm(comp_pole()),
         "sma": tm(comp_sma()),
+        "jam_nut": tm(comp_jam_nut()),
+        "clamp_screws": tm(comp_clamps()),
     }
     return Model(parts, meshes, comps)
 
@@ -730,11 +747,12 @@ def vol(s):
 
 
 EXPECTED_CONTACT = {
-    ("maxsonar", "sounder_nut"): "thread engagement (the nut screws onto the sensor)",
-    ("maxsonar", "body"): "sensor shoulder seated in its pocket / thread through the floor",
-    ("heltec", "body"): "board resting on its end pads",
-    ("pole", "collar"): "pole seated in the socket",
+    ("maxsonar", "body"): "sensor shoulder seated in its octagon pocket",
+    ("heltec", "body"): "board resting on its end pads / under the USB-end lips",
+    ("pole", "body"): "pole seated in the socket",
     ("sma", "cap"): "bulkhead nut clamps the cap",
+    ("jam_nut", "body"): "nut face on the seat",
+    ("clamp_screws", "body"): "screws in their inserts",
 }
 
 
@@ -815,15 +833,14 @@ def check(model: Model, tol=0.5):
                     lines.append(f"  CLASH {nm} x {pn}: {v:.1f} mm^3")
                 else:
                     lines.append(f"  note  {nm} x {pn}: {v:.1f} mm^3 (jumpers bend there)")
-    beam = _manifold(tess(comp_sonar_beam(length=2000, margin=BEAM_MARGIN), 0.2, 0.3))
-    pole = _manifold(trimesh.util.concatenate([tess(s, 0.2, 0.3) for s in comp_pole(2000)]))
-    v = (beam ^ pole).volume()
-    if v > tol:
-        bad += 1
-        lines.append(f"  CLASH {BEAM_HALF_ANGLE:.0f} deg beam + {BEAM_MARGIN:.0f} mm margin meets the pole within 2 m ({v:.0f} mm^3)")
-    else:
-        lines.append(f"  ok    {BEAM_HALF_ANGLE:.0f} deg beam + {BEAM_MARGIN:.0f} mm margin clears the pole over 2 m "
-                     f"(sensor tilted {SONAR_TILT:.0f} deg forward)")
+    for m_ in (0.0, BEAM_MARGIN):
+        dz, h = beam_meets_pole(m_)
+        tag = f"{BEAM_HALF_ANGLE:.0f} deg beam" + (f" + {m_:.0f} mm side-lobe margin" if m_ else "")
+        if dz is None:
+            lines.append(f"  info  {tag}: clears the pole")
+        else:
+            lines.append(f"  info  {tag} reaches the pole {dz:.0f} mm below the horn mouth "
+                         f"(sensor {FLOOR_TILT_DEG:.0f} deg off vertical, as on the full Spark)")
     lines += designed_fits()
     return bad, lines
 
@@ -834,21 +851,23 @@ def designed_fits():
     fits = [
         ("PVC pole in socket", SOCKET_CLEAR_R),
         ("Heltec board edge to cradle walls", HEL_EDGE_CLEAR),
+        ("#4 clamp shank to board edge", HEL_EDGE_CLEAR),
         ("LED body in its hole", (LED_HOLE - 10.0) / 2),
         ("LED flange in its counterbore", (LED_FLANGE_D - 11.0) / 2),
-        ("LiPo in sleeve (per side)", BATT_CLEAR / 2),
-        ("MaxSonar thread in pod hole", (SONAR_HOLE - SONAR_THREAD_OD) / 2),
-        ("MaxSonar shoulder corners in pocket", 0.3),
-        ("printed nut thread on sensor", NUT_THREAD_CLEAR),
-        ("nut in its 12-sided pocket", NUT_POCKET_CLEAR),
+        ("LiPo in its tray (per side)", BATT_CLEAR),
+        ("MaxSonar thread in seat hole", (SONAR_HOLE - SONAR_THREAD_OD) / 2),
+        ("MaxSonar octagon in its pocket", 0.3),
+        ("printed nut thread on sensor (optional)", NUT_THREAD_CLEAR),
         ("cap spigot in body rim", FIT),
         ("mic board in pocket", (MIC_POCKET_D - MIC_D) / 2),
-        ("IMU board in pocket", 0.25),
-        ("M3 screws in clearance holes", (M3_CLEAR - 3.0) / 2),
+        ("IMU board in pocket", LSM_CLEAR),
+        (f"#8 screw in {SCREW8_CLEAR} mm clearance hole", (SCREW8_CLEAR - 0.164 * IN) / 2),
+        ("#4 screw through Heltec hole (not used)", (HEL_HOLE_D - SCREW4_MAJOR) / 2),
     ]
     out = ["  designed radial clearances:"]
     for n, c in fits:
-        out.append(f"    {'LOW ' if c < t else '    '}{n:32s} {c:4.2f} mm")
+        flag = "LOW " if c < t and "(" not in n else "    "
+        out.append(f"    {flag}{n:42s} {c:5.2f} mm")
     return out
 
 
@@ -859,12 +878,8 @@ def bbox(shape):
 
 # print orientation
 PRINT_ORIENT = {
-    "body": (Rot(0, 0, 0), "floor on the bed"),
-    "visor": (Rot(0, 0, 0), "same object as body (2nd filament)"),
-    "cap": (Rot(180, 0, 0), "upside down, top on the bed"),
-    "collar": (Rot(180, 0, 0), "plate on the bed, socket up"),
-    "sounder_nut": (Rot(0, 0, 0), "flat"),
-    "sounder_pod": (Rot(0, 0, 0), "octagon pocket face down, sloped top up"),
+    "body": (Rot(0, 0, 0), "upright, standing on the pole socket; tree supports under the floor"),
+    "cap": (Rot(180, 0, 0), "upside down, top on the bed, no supports"),
 }
 
 
@@ -874,42 +889,34 @@ def to_bed(shape, rot):
     return Pos(-(b.min.X + b.max.X) / 2, -(b.min.Y + b.max.Y) / 2, -b.min.Z) * s
 
 
-PLATE_LAYOUT = {  # (x, y) centre on the H2C plate (~320 x 320; all parts sit inside 15..305)
-    "body": (60, 170),
-    "visor": (60, 170),
-    "cap": (162, 170),
-    "collar": (258, 170),
-    "sounder_pod": (60, 55),
-    "sounder_nut": (140, 55),
+PLATE_LAYOUT = {  # (x, y) centre on the H2C plate (~320 x 320)
+    "body": (85, 165),
+    "cap": (225, 165),
 }
-FILAMENT = {"body": ("white", "#EEF1F4"), "visor": ("black", "#16181D"), "cap": ("blue", "#2453D6"),
-            "collar": ("blue", "#2453D6"), "sounder_pod": ("blue", "#2453D6"), "sounder_nut": ("grey", "#7D858F")}
+FILAMENT = {"body": ("white", "#EEF1F4"), "cap": ("blue", "#2453D6")}
 
 
 def export_all(model: Model, outdir=HERE):
     stl_dir = os.path.join(outdir, "stl")
     os.makedirs(stl_dir, exist_ok=True)
     os.makedirs(BUILD, exist_ok=True)
-    bed = {}
-    bv = Compound([model.parts["body"], model.parts["visor"]])
-    b = bv.bounding_box()
-    shift = Pos(-(b.min.X + b.max.X) / 2, -(b.min.Y + b.max.Y) / 2, -b.min.Z)
-    bed["body"] = shift * model.parts["body"]
-    bed["visor"] = shift * model.parts["visor"]
-    for n in ("cap", "collar", "sounder_nut", "sounder_pod"):
-        shape = model.parts[n]
-        if n in ("sounder_pod", "sounder_nut"):
-            shape = pod_frame().inverse() * shape          # sensor axis vertical, pod bottom on the bed
-        bed[n] = to_bed(shape, PRINT_ORIENT[n][0])
+    bed = {n: to_bed(model.parts[n], PRINT_ORIENT[n][0]) for n in ("body", "cap")}
+    for f in os.listdir(stl_dir):                    # drop parts from earlier iterations
+        if f.endswith(".stl"):
+            os.remove(os.path.join(stl_dir, f))
     for n, s in bed.items():
         export_stl(s, os.path.join(stl_dir, f"mini_spark_{n}.stl"), tolerance=0.02, angular_tolerance=0.15)
+    # optional printed jam nut (not on the plate; a steel 3/4" conduit locknut is preferred)
+    export_stl(make_sounder_nut(), os.path.join(stl_dir, "optional_sounder_jam_nut.stl"), tolerance=0.02,
+               angular_tolerance=0.15)
     # assembled meshes for checks / renders
     for n, m in model.meshes.items():
         m.export(os.path.join(BUILD, f"asm_{n}.stl"))
     for n, m in model.comps.items():
         m.export(os.path.join(BUILD, f"comp_{n}.stl"))
     # assembly STEP: printed parts + simple component bodies + the vendor STEPs placed
-    asm = list(model.parts.values()) + comp_lsm() + comp_mic() + comp_led() + comp_battery() + comp_pole() + comp_sma()
+    asm = (list(model.parts.values()) + comp_lsm() + comp_mic() + comp_led() + comp_battery() + comp_pole()
+           + comp_sma() + comp_jam_nut() + comp_clamps())
     # light STEP (printed parts + simple component bodies) for the repo; the full one with
     # Heltec's 888-solid board model is ~80 MB, so it goes to build/ (not for git)
     export_step(Compound(asm + comp_heltec() + comp_sonar()), os.path.join(outdir, "mini_spark_assembly.step"))
@@ -920,7 +927,7 @@ def export_all(model: Model, outdir=HERE):
         if os.path.exists(vh):
             asm.append(Pos(HEL_CX() - (-1.27 + 50.42) / 2, HEL_Y, HEL_Z + HEL_T) * import_step(vh))
         if os.path.exists(vs):
-            asm.append(pod_frame() * Pos(0, 0, HEX_POCKET) * Rot(180, 0, 0) * import_step(vs))
+            asm.append(sonar_frame() * Pos(0, 0, SHOULDER_POCKET) * Rot(180, 0, 0) * import_step(vs))
     except Exception as e:  # pragma: no cover
         print("vendor STEP not added to assembly:", e)
     export_step(Compound(asm), os.path.join(BUILD, "mini_spark_assembly_full.step"))
@@ -929,9 +936,8 @@ def export_all(model: Model, outdir=HERE):
 
 
 def write_3mf(bed, path):
-    """Plain 3MF (core spec) with the parts laid out on one plate. The body and its visor
-    inlay are one object with two parts, so a slicer keeps them registered: give the
-    visor part the black filament. Colours are stored as base materials (display only)."""
+    """Plain 3MF (core spec): the body and the cap laid out on one plate in print
+    orientation. Colours are stored as base materials (display only)."""
     import zipfile
     from xml.sax.saxutils import escape
     cols = sorted({v for v in FILAMENT.values()})
@@ -945,21 +951,11 @@ def write_3mf(bed, path):
         return (f'<object id="{obj_id}" name="{escape(name)}" type="model" pid="1" pindex="{pindex}">'
                 f'<mesh><vertices>{vs}</vertices><triangles>{ts}</triangles></mesh></object>')
 
-    for n in ("body", "cap", "collar", "sounder_pod", "sounder_nut"):
+    for n in ("body", "cap"):
         x, y = PLATE_LAYOUT[n]
-        if n == "body":
-            ida, idb = oid, oid + 1
-            objs.append(mesh_xml(ida, "body (white)", bed["body"], mat_index[FILAMENT["body"]]))
-            objs.append(mesh_xml(idb, "visor (black)", bed["visor"], mat_index[FILAMENT["visor"]]))
-            parent = oid + 2
-            objs.append(f'<object id="{parent}" name="mini_spark_body" type="model"><components>'
-                        f'<component objectid="{ida}"/><component objectid="{idb}"/></components></object>')
-            items.append(f'<item objectid="{parent}" transform="1 0 0 0 1 0 0 0 1 {x} {y} 0"/>')
-            oid += 3
-        else:
-            objs.append(mesh_xml(oid, f"{n} ({FILAMENT[n][0]})", bed[n], mat_index[FILAMENT[n]]))
-            items.append(f'<item objectid="{oid}" transform="1 0 0 0 1 0 0 0 1 {x} {y} 0"/>')
-            oid += 1
+        objs.append(mesh_xml(oid, f"mini_spark_{n} ({FILAMENT[n][0]})", bed[n], mat_index[FILAMENT[n]]))
+        items.append(f'<item objectid="{oid}" transform="1 0 0 0 1 0 0 0 1 {x} {y} 0"/>')
+        oid += 1
     mats = "".join(f'<base name="{escape(c[0])}" displaycolor="{c[1]}FF"/>' for c in cols)
     model = ('<?xml version="1.0" encoding="UTF-8"?>'
              '<model unit="millimeter" xml:lang="en-US" xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02">'

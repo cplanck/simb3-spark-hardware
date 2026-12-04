@@ -1,0 +1,33 @@
+iter06  clashes: 0
+interference = overlapping volume (manifold3d booleans on the meshes).
+closest surface ~0.00 is a designed face-to-face seat (board on its pads, sensor
+shoulder on its pocket ceiling, pole end on the plate, LED flange on its seat);
+the radial fits are listed under 'designed radial clearances' (LOW = under 0.2 mm).
+  clear heltec    x body         interference     0.00 mm^3   closest surface  0.03 mm  (board resting on its end pads / under the USB-end lips)
+  clear maxsonar  x body         interference     0.00 mm^3   closest surface  0.01 mm  (sensor shoulder seated in its octagon pocket)
+  clear lsm6dsox  x body         interference     0.00 mm^3   closest surface  0.00 mm
+  clear inmp441   x body         interference    -0.00 mm^3   closest surface  0.01 mm
+  clear led10     x body         interference     0.00 mm^3   closest surface  0.02 mm
+  clear led10     x cap          interference     0.00 mm^3   closest surface  3.52 mm
+  clear battery   x body         interference     0.06 mm^3   closest surface  0.00 mm
+  clear pole      x body         interference     0.00 mm^3   closest surface  0.00 mm  (pole seated in the socket)
+  clear sma       x cap          interference     0.00 mm^3   closest surface  0.00 mm  (bulkhead nut clamps the cap)
+  clear jam_nut   x body         interference     0.00 mm^3   closest surface  0.00 mm  (nut face on the seat)
+  clear clamp_screws x body         interference     0.00 mm^3   closest surface  0.57 mm  (screws in their inserts)
+  info  15 deg beam reaches the pole 110 mm below the horn mouth (sensor 6 deg off vertical, as on the full Spark)
+  info  15 deg beam + 10 mm side-lobe margin reaches the pole 48 mm below the horn mouth (sensor 6 deg off vertical, as on the full Spark)
+  designed radial clearances:
+        PVC pole in socket                          0.30 mm
+        Heltec board edge to cradle walls           0.25 mm
+        #4 clamp shank to board edge                0.25 mm
+        LED body in its hole                        0.25 mm
+        LED flange in its counterbore               0.30 mm
+        LiPo in its tray (per side)                 0.50 mm
+        MaxSonar thread in seat hole                0.40 mm
+        MaxSonar octagon in its pocket              0.30 mm
+        printed nut thread on sensor (optional)     0.40 mm
+        cap spigot in body rim                      0.25 mm
+        mic board in pocket                         0.25 mm
+        IMU board in pocket                         0.25 mm
+        #8 screw in 4.5 mm clearance hole (spec)    0.17 mm
+        #4 screw through Heltec hole (not used)    -0.02 mm
