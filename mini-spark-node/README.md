@@ -116,7 +116,7 @@ Why upright with supports: with the socket now part of the body, no orientation 
 volume (manifold3d booleans on the meshes) and the closest gap, where the sonar beam reaches the
 pole, and the designed radial clearances (LOW = under 0.2 mm on a printed fit). Contacts that are
 meant to touch (board on its pads, sensor in its pocket, pole on the stop, nut on the seat) show
-~0 mm gap by design. The #8 clearance hole (4.5 mm, 0.17 mm radial on a 0.164" screw) is the
+~0 mm gap by design. The #8 clearance hole (4.8 mm, 0.32 mm radial on a 0.164" screw) is the
 requested spec; the #4-through-Heltec-hole line (-0.02 mm) is why the board is clamped rather than screwed.
 
 ## Uncertain / to verify on the bench
